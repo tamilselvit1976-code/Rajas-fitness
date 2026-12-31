@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raja'fitness — High-Tech Biometric Fitness Lab</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #050608;
+      color: #f4f6fa;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+    }
+    .font-mono-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      background: #141a26;
+      border-radius: 2px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      background: #0d7cff;
+      border: 2px solid #f4f6fa;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      background: #0d7cff;
+      border: 2px solid #f4f6fa;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    input[type="range"].accent-red::-webkit-slider-thumb { background: #e81e2c; }
+    input[type="range"].accent-red::-moz-range-thumb { background: #e81e2c; }
+    .hero-visual {
+      background:
+        radial-gradient(circle at 78% 36%, rgba(232, 30, 44, 0.24) 0%, rgba(232, 30, 44, 0) 42%),
+        radial-gradient(circle at 58% 30%, rgba(13, 124, 255, 0.22) 0%, rgba(13, 124, 255, 0) 44%),
+        linear-gradient(125deg, #050608 0%, #080b12 60%, #0d070a 100%);
+    }
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .skew-mark { transform: skewX(-16deg); }
+    .page-view { display: none; }
+    .page-view.active {
+      display: block;
+      animation: pageEnter 0.24s ease-out;
+    }
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .nav-link {
+      position: relative;
+      padding: 0.4rem 0;
+      transition: color 0.15s ease;
+    }
+    .nav-link.active { color: #ffffff; }
+    .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      background: #0d7cff;
+    }
+    .nav-link[data-route="weight-loss"].active::after { background: #e81e2c; }
+    .pulse-dot {
+      animation: pulseGlow 1.8s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[#050608] text-[#f4f6fa] antialiased min-h-screen flex flex-col">
+
+  <!-- Persistent High-Tech Header -->
+  <header class="sticky top-0 z-40 bg-[#050608]/92 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4 min-w-0">
+        <a href="#/" data-route="home" class="route-link flex items-center gap-2.5 shrink-0">
+          <span class="inline-flex items-end gap-[3px] h-5" aria-hidden="true">
+            <span class="w-1.5 h-3.5 bg-[#0d7cff] skew-mark"></span>
+            <span class="w-1.5 h-5 bg-[#e81e2c] skew-mark"></span>
+          </span>
+          <span class="font-bold tracking-[0.14em] text-base">Raja'fitness</span>
+        </a>
+        <span class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#0b0e14] border border-white/10 text-[10px] font-mono-num text-[#9aa5b8]">
+          <i class="w-1.5 h-1.5 rounded-full bg-[#0d7cff] pulse-dot"></i>
+          1,000 Hz LIVE
+        </span>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-5 text-[11px] font-semibold tracking-widest uppercase text-[#9aa5b8]">
+        <a href="#/" data-route="home" class="route-link nav-link hover:text-white">Home</a>
+        <a href="#/weight-loss" data-route="weight-loss" class="route-link nav-link hover:text-[#ff4552] text-[#f4f6fa]">Weight Loss</a>
+        <a href="#/systems" data-route="systems" class="route-link nav-link hover:text-[#0d7cff]">Systems</a>
+        <a href="#/biometrics" data-route="biometrics" class="route-link nav-link hover:text-[#0d7cff]">Biometrics</a>
+        <a href="#/protocols" data-route="protocols" class="route-link nav-link hover:text-[#0d7cff]">Protocols</a>
+        <a href="#/calculators" data-route="calculators" class="route-link nav-link hover:text-[#0d7cff]">Calculators</a>
+        <a href="#/nutrition" data-route="nutrition" class="route-link nav-link hover:text-[#0d7cff]">Nutrition</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="#/access" data-route="access" class="route-link px-3.5 sm:px-4 py-2 bg-[#e81e2c] hover:bg-[#ff2f3d] text-white text-[11px] font-semibold tracking-wider uppercase rounded transition-colors">
+          Reserve Pass
+        </a>
+        <button id="menuToggle" type="button" aria-label="Toggle Menu" class="lg:hidden w-9 h-9 flex items-center justify-center rounded border border-white/15 bg-[#0b0e14] text-[#f4f6fa] hover:border-[#0d7cff] cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path id="menuIconPath" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-white/10 bg-[#080a0f]">
+      <div class="max-w-7xl mx-auto px-4 py-3 grid grid-cols-2 gap-2 text-xs font-semibold uppercase tracking-wider">
+        <a href="#/" data-route="home" class="route-link mob-link px-3 py-2.5 rounded bg-[#0b0e14] border border-white/10 text-[#9aa5b8]">Home</a>
+        <a href="#/weight-loss" data-route="weight-loss" class="route-link mob-link px-3 py-2.5 rounded bg-[#0b0e14] border border-[#e81e2c]/40 text-[#ff4552]">Weight Loss</a>
+        <a href="#/systems" data-route="systems" class="route-link mob-link px-3 py-2.5 rounded bg-[#0b0e14] border border-white/10 text-[#9aa5b8]">Systems</a>
+        <a href="#/biometrics" data-route="biometrics" class="route-link mob-link px-3 py-2.5 rounded bg-[#0b0e14] border border-white/10 text-[#9aa5b8]">Biometrics</a>
+        <a href="#/protocols" data-route="protocols" class="route-link mob-link px-3 py-2.5 rounded bg-[#0b0e14] border border-white/10 text-[#9aa5b8]">Protocols</a>
+        <a href="#/calculators" data-route="calculators" class="route-link mob-link px-3 py-2.5 rounded bg-[#0b0e14] border border-white/10 text-[#9aa5b8]">Calculators</a>
+        <a href="#/nutrition" data-route="nutrition" class="route-link mob-link px-3 py-2.5 rounded bg-[#0b0e14] border border-white/10 text-[#9aa5b8]">Nutrition</a>
+        <a href="#/access" data-route="access" class="route-link mob-link px-3 py-2.5 rounded bg-[#0b0e14] border border-white/10 text-[#9aa5b8]">Lab Access</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Routed Page Host -->
+  <main class="flex-1">
+
+    <!-- ==================== PAGE 1: HOME ==================== -->
+    <section id="page-home" class="page-view active">
+      <div class="hero-visual relative border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 md:py-22 grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <p class="inline-flex items-center gap-3 font-mono-num text-xs tracking-[0.16em] text-[#0d7cff] font-semibold">
+              <span class="w-7 h-[2px] bg-[#0d7cff]"></span>
+              RAJA'FITNESS // MULTI-LAB OPERATING SYSTEM
+            </p>
+            <h1 class="text-4xl sm:text-6xl font-bold tracking-tight leading-[1.03]">
+              Human Output.<br>
+              <span class="text-[#e81e2c]">Engineered.</span>
+            </h1>
+            <p class="text-[#9aa5b8] text-base sm:text-lg max-w-xl leading-relaxed">
+              Dedicated high-tech performance labs — Weight Loss &amp; Metabolic Cut, Velocity Strength, Dual-Channel Biometrics, Precision Calculators, Nutrition Blueprints, and Interval Timers. Every module lives on its own focused page.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a href="#/weight-loss" data-route="weight-loss" class="route-link px-6 py-3 bg-[#e81e2c] hover:bg-[#ff2f3d] text-white text-sm font-semibold rounded transition-colors">
+                Open Weight Loss Lab
+              </a>
+              <a href="#/protocols" data-route="protocols" class="route-link px-6 py-3 border border-white/20 hover:border-[#0d7cff] hover:bg-[#0d7cff]/10 text-white text-sm font-semibold rounded transition-colors">
+                Browse 12 Protocols
+              </a>
+              <a href="#/biometrics" data-route="biometrics" class="route-link px-5 py-3 bg-[#0b0e14] border border-white/10 hover:border-white/30 text-[#d0d8e8] text-sm font-semibold rounded transition-colors">
+                Live Telemetry →
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="bg-[#0b0e14]/92 border border-white/10 rounded-xl p-5 space-y-4">
+              <div class="flex items-center justify-between text-xs font-mono-num text-[#657187]">
+                <span>LIVE LAB TELEMETRY</span>
+                <span class="text-[#0d7cff] flex items-center gap-1.5">
+                  <i class="w-1.5 h-1.5 rounded-full bg-[#0d7cff] pulse-dot"></i>
+                  1,000 Hz SYNC
+                </span>
+              </div>
+              <svg viewBox="0 0 360 140" class="w-full h-36 bg-[#050608] rounded border border-white/5" aria-label="Dual channel biometric telemetry preview">
+                <line x1="0" y1="35" x2="360" y2="35" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                <line x1="0" y1="70" x2="360" y2="70" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                <line x1="0" y1="105" x2="360" y2="105" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                <polyline fill="none" stroke="#0d7cff" stroke-width="2.5"
+                  points="0,88 32,88 48,84 60,38 74,112 86,88 126,88 142,80 156,30 170,114 182,88 224,88 240,82 254,34 268,110 282,88 324,88 340,81 360,88"/>
+                <polyline fill="none" stroke="#e81e2c" stroke-width="2.5"
+                  points="0,66 40,54 80,42 120,56 160,28 200,46 240,24 280,48 320,32 360,42"/>
+              </svg>
+              <div class="grid grid-cols-3 gap-2.5 pt-1">
+                <div class="bg-[#050608] border border-white/10 rounded p-3">
+                  <span class="block text-[10px] font-mono-num text-[#657187]">SYNC</span>
+                  <span class="font-mono-num text-base font-bold text-[#0d7cff]" id="heroSync">94.2%</span>
+                </div>
+                <div class="bg-[#050608] border border-white/10 rounded p-3">
+                  <span class="block text-[10px] font-mono-num text-[#657187]">PEAK</span>
+                  <span class="font-mono-num text-base font-bold text-[#e81e2c]" id="heroWatts">1,148 W</span>
+                </div>
+                <div class="bg-[#050608] border border-white/10 rounded p-3">
+                  <span class="block text-[10px] font-mono-num text-[#657187]">OXIDATION</span>
+                  <span class="font-mono-num text-base font-bold text-white" id="heroFat">68% FAT</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Strip -->
+        <div class="border-t border-white/10 bg-[#080a0f]">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-4 divide-x divide-white/10">
+            <div class="py-4 px-3 first:pl-0">
+              <span class="block text-[10px] font-mono-num text-[#657187]">ARCHITECTURE</span>
+              <span class="font-mono-num font-bold text-base sm:text-lg">8 DEDICATED PAGES</span>
+            </div>
+            <div class="py-4 px-3">
+              <span class="block text-[10px] font-mono-num text-[#657187]">LAB MODULES</span>
+              <span class="font-mono-num font-bold text-base sm:text-lg text-[#0d7cff]">5 ENVIRONMENTS</span>
+            </div>
+            <div class="py-4 px-3">
+              <span class="block text-[10px] font-mono-num text-[#657187]">PROTOCOLS</span>
+              <span class="font-mono-num font-bold text-base sm:text-lg text-[#e81e2c]">12 TIMERS</span>
+            </div>
+            <div class="py-4 px-3">
+              <span class="block text-[10px] font-mono-num text-[#657187]">ACCESS MODEL</span>
+              <span class="font-mono-num font-bold text-base sm:text-lg">OPEN / FREE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Command Deck / Separate Page Directory -->
+      <div class="bg-[#0b0e14] border-b border-white/10 py-14 grid-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <p class="font-mono-num text-xs tracking-[0.14em] text-[#0d7cff] font-semibold mb-2">00 // COMMAND DIRECTORY</p>
+              <h2 class="text-3xl font-bold tracking-tight">Select a Dedicated Lab Module</h2>
+            </div>
+            <p class="text-sm text-[#9aa5b8] max-w-md">Each section opens as its own focused workspace with live calculations, charts, and zero clutter.</p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Flagship Weight Loss Card -->
+            <a href="#/weight-loss" data-route="weight-loss" class="route-link group bg-[#050608] border border-[#e81e2c]/40 hover:border-[#e81e2c] rounded-xl p-6 flex flex-col justify-between gap-5 transition-colors sm:col-span-2 lg:col-span-2">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between font-mono-num text-[11px]">
+                  <span class="px-2 py-0.5 rounded bg-[#e81e2c]/15 text-[#ff4552] font-semibold">PAGE 01 · NEW FLAGSHIP</span>
+                  <span class="text-[#657187]">CUT ENGINE</span>
+                </div>
+                <h3 class="text-2xl font-bold group-hover:text-[#ff4552] transition-colors">Weight Loss &amp; Metabolic Cut Lab</h3>
+                <p class="text-sm text-[#9aa5b8] leading-relaxed max-w-2xl">
+                  Calculate your exact BMR, TDEE, and daily calorie deficit. Visualize your week-by-week weight trajectory on a live curve chart, lock in high-protein macro splits, dial in NEAT step targets, and launch fat-oxidation HIIT protocols.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10">
+                <div class="flex flex-wrap gap-2 text-[11px] font-mono-num text-[#9aa5b8]">
+                  <span class="px-2 py-1 rounded bg-[#0b0e14] border border-white/10">Deficit Planner</span>
+                  <span class="px-2 py-1 rounded bg-[#0b0e14] border border-white/10">Weight Curve</span>
+                  <span class="px-2 py-1 rounded bg-[#0b0e14] border border-white/10">Fat-Loss Timers</span>
+                </div>
+                <span class="text-xs font-semibold text-[#ff4552] group-hover:translate-x-1 transition-transform">Enter Lab →</span>
+              </div>
+            </a>
+
+            <a href="#/biometrics" data-route="biometrics" class="route-link group bg-[#050608] border border-white/10 hover:border-[#0d7cff] rounded-xl p-6 flex flex-col justify-between gap-5 transition-colors">
+              <div class="space-y-2">
+                <div class="flex justify-between font-mono-num text-[11px]">
+                  <span class="text-[#0d7cff] font-semibold">PAGE 03</span>
+                  <span class="text-[#657187]">OSCILLOSCOPE</span>
+                </div>
+                <h3 class="text-xl font-bold group-hover:text-[#0d7cff] transition-colors">Biometrics &amp; Readiness</h3>
+                <p class="text-xs text-[#9aa5b8] leading-relaxed">5-state live dual-channel telemetry canvas, fat-vs-carb burn ratios, and daily readiness score engine.</p>
+              </div>
+              <span class="text-xs font-semibold text-[#0d7cff] group-hover:translate-x-1 transition-transform">Open Telemetry →</span>
+            </a>
+
+            <a href="#/systems" data-route="systems" class="route-link group bg-[#050608] border border-white/10 hover:border-[#0d7cff] rounded-xl p-6 flex flex-col justify-between gap-5 transition-colors">
+              <div class="space-y-2">
+                <div class="flex justify-between font-mono-num text-[11px]">
+                  <span class="text-[#0d7cff] font-semibold">PAGE 02</span>
+                  <span class="text-[#657187]">HARDWARE</span>
+                </div>
+                <h3 class="text-xl font-bold group-hover:text-[#0d7cff] transition-colors">5 Lab Systems</h3>
+                <p class="text-xs text-[#9aa5b8] leading-relaxed">Strength, Metabolic VO2, Contrast Recovery, Body Composition DEXA Bay, and Agility Grid specs.</p>
+              </div>
+              <span class="text-xs font-semibold text-[#0d7cff] group-hover:translate-x-1 transition-transform">Inspect Specs →</span>
+            </a>
+
+            <a href="#/protocols" data-route="protocols" class="route-link group bg-[#050608] border border-white/10 hover:border-[#e81e2c] rounded-xl p-6 flex flex-col justify-between gap-5 transition-colors">
+              <div class="space-y-2">
+                <div class="flex justify-between font-mono-num text-[11px]">
+                  <span class="text-[#e81e2c] font-semibold">PAGE 04</span>
+                  <span class="text-[#657187]">12 WORKOUTS</span>
+                </div>
+                <h3 class="text-xl font-bold group-hover:text-[#ff4552] transition-colors">Protocol Library &amp; Timer</h3>
+                <p class="text-xs text-[#9aa5b8] leading-relaxed">Filterable Weight Loss, HIIT, Power, Metabolic, Recovery, and Mobility sessions with audio cue timer.</p>
+              </div>
+              <span class="text-xs font-semibold text-[#ff4552] group-hover:translate-x-1 transition-transform">Launch Timer →</span>
+            </a>
+
+            <a href="#/calculators" data-route="calculators" class="route-link group bg-[#050608] border border-white/10 hover:border-[#0d7cff] rounded-xl p-6 flex flex-col justify-between gap-5 transition-colors">
+              <div class="space-y-2">
+                <div class="flex justify-between font-mono-num text-[11px]">
+                  <span class="text-[#0d7cff] font-semibold">PAGE 05</span>
+                  <span class="text-[#657187]">4 ENGINES</span>
+                </div>
+                <h3 class="text-xl font-bold group-hover:text-[#0d7cff] transition-colors">Precision Calculators</h3>
+                <p class="text-xs text-[#9aa5b8] leading-relaxed">Karvonen HR Zones, 1RM &amp; Load Table, BMI &amp; Healthy Range, and Activity Calorie Burn estimator.</p>
+              </div>
+              <span class="text-xs font-semibold text-[#0d7cff] group-hover:translate-x-1 transition-transform">Calibrate →</span>
+            </a>
+
+            <a href="#/nutrition" data-route="nutrition" class="route-link group bg-[#050608] border border-white/10 hover:border-[#0d7cff] rounded-xl p-6 flex flex-col justify-between gap-5 transition-colors lg:col-span-2">
+              <div class="space-y-2">
+                <div class="flex justify-between font-mono-num text-[11px]">
+                  <span class="text-[#0d7cff] font-semibold">PAGE 06</span>
+                  <span class="text-[#657187]">FUELING &amp; SWAPS</span>
+                </div>
+                <h3 class="text-xl font-bold group-hover:text-[#0d7cff] transition-colors">Nutrition, Protein &amp; Hydration Lab</h3>
+                <p class="text-xs text-[#9aa5b8] leading-relaxed max-w-2xl">Goal-tuned meal timing blueprint, dynamic daily protein/hydration targets, and high-protein veg &amp; non-veg food matrix (including everyday staples) built for sustainable cuts or lean gains.</p>
+              </div>
+              <span class="text-xs font-semibold text-[#0d7cff] group-hover:translate-x-1 transition-transform">Plan Fueling →</span>
+            </a>
+
+            <a href="#/access" data-route="access" class="route-link group bg-[#050608] border border-white/10 hover:border-[#e81e2c] rounded-xl p-6 flex flex-col justify-between gap-5 transition-colors">
+              <div class="space-y-2">
+                <div class="flex justify-between font-mono-num text-[11px]">
+                  <span class="text-[#e81e2c] font-semibold">PAGE 07</span>
+                  <span class="text-[#657187]">ZERO CHARGE</span>
+                </div>
+                <h3 class="text-xl font-bold group-hover:text-[#ff4552] transition-colors">Open Lab Pass &amp; FAQ</h3>
+                <p class="text-xs text-[#9aa5b8] leading-relaxed">Generate your complimentary Raja'fitness pass, save slots locally, and explore lab FAQs.</p>
+              </div>
+              <span class="text-xs font-semibold text-[#ff4552] group-hover:translate-x-1 transition-transform">Book Slot →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Highlights Strip -->
+      <div class="bg-[#050608] py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-3 gap-6">
+          <div class="bg-[#0b0e14] border border-white/10 rounded-lg p-5 space-y-2">
+            <span class="font-mono-num text-xs text-[#e81e2c] font-semibold">01 // WEIGHT LOSS ENGINE</span>
+            <h3 class="font-bold text-lg">Science-Backed Cut Math</h3>
+            <p class="text-xs text-[#9aa5b8] leading-relaxed">Mifflin-St Jeor TDEE formula, adaptive protein floor protection, and realistic weekly projection curves so you preserve lean muscle while dropping fat.</p>
+          </div>
+          <div class="bg-[#0b0e14] border border-white/10 rounded-lg p-5 space-y-2">
+            <span class="font-mono-num text-xs text-[#0d7cff] font-semibold">02 // REAL-TIME TELEMETRY</span>
+            <h3 class="font-bold text-lg">Live Canvas Signal Analysis</h3>
+            <p class="text-xs text-[#9aa5b8] leading-relaxed">Watch HRV and power waves shift dynamically across Recovery, Zone 2 Fat-Burn, Tempo, Threshold, and Anaerobic Peak modes.</p>
+          </div>
+          <div class="bg-[#0b0e14] border border-white/10 rounded-lg p-5 space-y-2">
+            <span class="font-mono-num text-xs text-white font-semibold">03 // ZERO PAYWALLS</span>
+            <h3 class="font-bold text-lg">Open-Access Performance</h3>
+            <p class="text-xs text-[#9aa5b8] leading-relaxed">No billing forms, no locked metrics. Use every calculator, timer, chart, and pass generator straight from the browser.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: WEIGHT LOSS LAB ==================== -->
+    <section id="page-weight-loss" class="page-view bg-[#050608] py-10 sm:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+        <!-- Header -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-white/10">
+          <div>
+            <p class="font-mono-num text-xs tracking-[0.16em] text-[#e81e2c] font-semibold mb-2">PAGE 01 // METABOLIC FAT LOSS ENGINE</p>
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight">Weight Loss &amp; Cut Lab</h1>
+            <p class="text-sm sm:text-base text-[#9aa5b8] mt-2 max-w-2xl">
+              Dial in your biometric baseline to compute an exact sustainable calorie deficit, visualize your projected transformation curve, and execute targeted fat-oxidation workouts.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="#/nutrition" data-route="nutrition" class="route-link px-4 py-2 rounded bg-[#0b0e14] border border-white/15 hover:border-[#0d7cff] text-xs font-semibold transition-colors">Meal Swaps →</a>
+            <a href="#/protocols" data-route="protocols" class="route-link px-4 py-2 rounded bg-[#e81e2c] hover:bg-[#ff2f3d] text-white text-xs font-semibold transition-colors">All Cut Workouts</a>
+          </div>
+        </div>
+
+        <!-- Core Stats Row -->
+        <div class="grid grid-cols-2 lg:grid-cols-6 gap-3">
+          <div class="bg-[#0b0e14] border border-white/10 rounded-lg p-4">
+            <span class="block text-[10px] font-mono-num text-[#657187]">BMR</span>
+            <span id="wlBmr" class="font-mono-num text-xl font-bold text-white">1,740</span>
+            <span class="block text-[10px] text-[#657187]">kcal / day</span>
+          </div>
+          <div class="bg-[#0b0e14] border border-white/10 rounded-lg p-4">
+            <span class="block text-[10px] font-mono-num text-[#657187]">MAINTENANCE (TDEE)</span>
+            <span id="wlTdee" class="font-mono-num text-xl font-bold text-[#0d7cff]">2,697</span>
+            <span class="block text-[10px] text-[#657187]">kcal / day</span>
+          </div>
+          <div class="bg-[#0b0e14] border border-[#e81e2c]/40 rounded-lg p-4">
+            <span class="block text-[10px] font-mono-num text-[#ff4552]">CUT TARGET</span>
+            <span id="wlTarget" class="font-mono-num text-xl font-bold text-[#e81e2c]">2,147</span>
+            <span class="block text-[10px] text-[#9aa5b8]">kcal / day</span>
+          </div>
+          <div class="bg-[#0b0e14] border border-white/10 rounded-lg p-4">
+            <span class="block text-[10px] font-mono-num text-[#657187]">DAILY DEFICIT</span>
+            <span id="wlDeficit" class="font-mono-num text-xl font-bold text-[#ff4552]">-550</span>
+            <span class="block text-[10px] text-[#657187]">kcal / day</span>
+          </div>
+          <div class="bg-[#0b0e14] border border-white/10 rounded-lg p-4">
+            <span class="block text-[10px] font-mono-num text-[#657187]">EST. DURATION</span>
+            <span id="wlWeeks" class="font-mono-num text-xl font-bold text-white">16 wks</span>
+            <span id="wlGoalDate" class="block text-[10px] text-[#0d7cff]">Apr 2027</span>
+          </div>
+          <div class="bg-[#0b0e14] border border-white/10 rounded-lg p-4">
+            <span class="block text-[10px] font-mono-num text-[#657187]">FAT-BURN ZONE</span>
+            <span id="wlZone2" class="font-mono-num text-xl font-bold text-[#0d7cff]">120–139</span>
+            <span class="block text-[10px] text-[#657187]">BPM (Zone 2)</span>
+          </div>
+        </div>
+
+        <!-- Simulator Grid -->
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <!-- Controls -->
+          <div class="lg:col-span-5 bg-[#0b0e14] border border-white/10 rounded-xl p-6 space-y-5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-lg font-bold">Biometric Input Matrix</h2>
+              <div class="inline-flex bg-[#050608] border border-white/10 rounded p-0.5 text-xs">
+                <button type="button" data-sex="male" class="wl-sex px-3 py-1 rounded bg-[#0d7cff] text-white font-semibold cursor-pointer">Male</button>
+                <button type="button" data-sex="female" class="wl-sex px-3 py-1 rounded text-[#9aa5b8] font-semibold cursor-pointer">Female</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1.5">
+                <label for="wlCurW" class="font-semibold text-[#d0d8e8]">Current Weight</label>
+                <span id="wlCurWVal" class="font-mono-num font-bold text-[#e81e2c]">82 kg</span>
+              </div>
+              <input id="wlCurW" type="range" class="accent-red" min="45" max="150" value="82">
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1.5">
+                <label for="wlGoalW" class="font-semibold text-[#d0d8e8]">Target Weight</label>
+                <span id="wlGoalWVal" class="font-mono-num font-bold text-[#0d7cff]">72 kg</span>
+              </div>
+              <input id="wlGoalW" type="range" min="40" max="140" value="72">
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <div class="flex justify-between text-xs mb-1.5">
+                  <label for="wlHeight" class="font-semibold text-[#d0d8e8]">Height</label>
+                  <span id="wlHeightVal" class="font-mono-num font-bold text-[#0d7cff]">175 cm</span>
+                </div>
+                <input id="wlHeight" type="range" min="140" max="210" value="175">
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-1.5">
+                  <label for="wlAge" class="font-semibold text-[#d0d8e8]">Age</label>
+                  <span id="wlAgeVal" class="font-mono-num font-bold text-[#0d7cff]">28 yrs</span>
+                </div>
+                <input id="wlAge" type="range" min="16" max="75" value="28">
+              </div>
+            </div>
+
+            <div>
+              <label for="wlActivity" class="block text-xs font-semibold text-[#d0d8e8] mb-1.5">Weekly Activity Level</label>
+              <select id="wlActivity" class="w-full px-3 py-2.5 bg-[#050608] border border-white/15 rounded text-xs text-white focus:border-[#0d7cff] outline-none">
+                <option value="1.2">Sedentary (desk work, little exercise)</option>
+                <option value="1.375">Light (1–3 training days / week)</option>
+                <option value="1.55" selected>Moderate (3–5 training days / week)</option>
+                <option value="1.725">High Output (6–7 hard sessions / week)</option>
+                <option value="1.9">Athlete (2× daily / heavy labor)</option>
+              </select>
+            </div>
+
+            <div>
+              <span class="block text-xs font-semibold text-[#d0d8e8] mb-2">Weekly Weight Loss Pace</span>
+              <div class="grid grid-cols-4 gap-2 text-xs font-mono-num">
+                <button type="button" data-pace="0.25" class="wl-pace py-2 rounded bg-[#050608] border border-white/10 text-[#9aa5b8] font-semibold cursor-pointer">0.25<span class="block text-[9px] font-sans font-normal">Steady</span></button>
+                <button type="button" data-pace="0.5" class="wl-pace py-2 rounded bg-[#e81e2c] border border-[#e81e2c] text-white font-semibold cursor-pointer">0.50<span class="block text-[9px] font-sans font-normal">Optimal</span></button>
+                <button type="button" data-pace="0.75" class="wl-pace py-2 rounded bg-[#050608] border border-white/10 text-[#9aa5b8] font-semibold cursor-pointer">0.75<span class="block text-[9px] font-sans font-normal">Brisk</span></button>
+                <button type="button" data-pace="1.0" class="wl-pace py-2 rounded bg-[#050608] border border-white/10 text-[#9aa5b8] font-semibold cursor-pointer">1.00<span class="block text-[9px] font-sans font-normal">Max Cut</span></button>
+              </div>
+              <p id="wlSafetyNote" class="text-[11px] text-[#0d7cff] mt-2.5 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Trajectory Chart & Macro Breakdown -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="bg-[#0b0e14] border border-white/10 rounded-xl p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="font-mono-num text-[11px] text-[#0d7cff] tracking-widest">PROJECTION MODEL</span>
+                  <h2 class="text-lg font-bold">Body Weight Trajectory Curve</h2>
+                </div>
+                <span id="wlDeltaBadge" class="font-mono-num text-xs px-2.5 py-1 rounded bg-[#e81e2c]/15 text-[#ff4552] font-semibold">-10.0 kg total</span>
+              </div>
+              <div class="bg-[#050608] border border-white/10 rounded-lg p-2 overflow-hidden">
+                <canvas id="wlCanvas" class="w-full h-56 block"></canvas>
+              </div>
+              <div class="grid sm:grid-cols-3 gap-3 text-xs">
+                <div class="bg-[#050608] border border-white/10 rounded p-3">
+                  <span class="text-[#657187] font-mono-num text-[10px] block">DAILY NEAT TARGET</span>
+                  <span id="wlSteps" class="font-mono-num text-base font-bold text-white">10,000 steps</span>
+                </div>
+                <div class="bg-[#050608] border border-white/10 rounded p-3">
+                  <span class="text-[#657187] font-mono-num text-[10px] block">HYDRATION FLOOR</span>
+                  <span id="wlWater" class="font-mono-num text-base font-bold text-[#0d7cff]">3.3 L / day</span>
+                </div>
+                <div class="bg-[#050608] border border-white/10 rounded p-3">
+                  <span class="text-[#657187] font-mono-num text-[10px] block">CARDIO REQUIREMENT</span>
+                  <span id="wlCardio" class="font-mono-num text-base font-bold text-[#e81e2c]">180 min / wk</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Macro Split Architecture -->
+            <div class="bg-[#0b0e14] border border-white/10 rounded-xl p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <span class="font-mono-num text-[11px] text-[#e81e2c] tracking-widest">MACRO ARCHITECTURE</span>
+                  <h2 class="text-lg font-bold">Daily Cut Macro Targets</h2>
+                </div>
+                <div class="flex gap-1.5 text-[11px] font-semibold">
+                  <button type="button" data-macro="highpro" class="wl-macro px-3 py-1.5 rounded bg-[#0d7cff] text-white cursor-pointer">High Protein</button>
+                  <button type="button" data-macro="balanced" class="wl-macro px-3 py-1.5 rounded bg-[#050608] border border-white/10 text-[#9aa5b8] cursor-pointer">Balanced</button>
+                  <button type="button" data-macro="lowcarb" class="wl-macro px-3 py-1.5 rounded bg-[#050608] border border-white/10 text-[#9aa5b8] cursor-pointer">Low Carb</button>
+                </div>
+              </div>
+
+              <div class="h-3 rounded overflow-hidden flex gap-[2px] bg-[#050608]">
+                <div id="mBarP" class="bg-[#e81e2c] transition-all duration-300" style="width:40%"></div>
+                <div id="mBarC" class="bg-[#0d7cff] transition-all duration-300" style="width:35%"></div>
+                <div id="mBarF" class="bg-[#8b9cb5] transition-all duration-300" style="width:25%"></div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3">
+                <div class="bg-[#050608] border border-white/10 rounded p-3.5">
+                  <span class="flex items-center gap-1.5 text-[11px] text-[#9aa5b8]"><i class="w-2 h-2 rounded-full bg-[#e81e2c]"></i>Protein</span>
+                  <span id="mOutP" class="font-mono-num text-xl font-bold block mt-1">180 g</span>
+                  <span id="mPctP" class="text-[10px] font-mono-num text-[#657187]">40% · 720 kcal</span>
+                </div>
+                <div class="bg-[#050608] border border-white/10 rounded p-3.5">
+                  <span class="flex items-center gap-1.5 text-[11px] text-[#9aa5b8]"><i class="w-2 h-2 rounded-full bg-[#0d7cff]"></i>Carbs</span>
+                  <span id="mOutC" class="font-mono-num text-xl font-bold block mt-1">165 g</span>
+                  <span id="mPctC" class="text-[10px] font-mono-num text-[#657187]">35% · 660 kcal</span>
+                </div>
+                <div class="bg-[#050608] border border-white/10 rounded p-3.5">
+                  <span class="flex items-center gap-1.5 text-[11px] text-[#9aa5b8]"><i class="w-2 h-2 rounded-full bg-[#8b9cb5]"></i>Fats</span>
+                  <span id="mOutF" class="font-mono-num text-xl font-bold block mt-1">55 g</span>
+                  <span id="mPctF" class="text-[10px] font-mono-num text-[#657187]">25% · 495 kcal</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Weight Loss Checkpoints & Featured Cut Protocols -->
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p class="font-mono-num text-xs tracking-[0.14em] text-[#e81e2c] font-semibold mb-1">FAT-OXIDATION WORKOUTS</p>
+              <h2 class="text-2xl font-bold">Targeted Weight Loss Protocols</h2>
+            </div>
+            <button type="button" data-route="protocols" class="route-link text-xs font-semibold text-[#0d7cff] hover:underline cursor-pointer">View all 12 protocols →</button>
+          </div>
+          <div id="wlProtGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- Weekly Cut Blueprint Checklist -->
+        <div class="bg-[#0b0e14] border border-white/10 rounded-xl p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-mono-num text-[11px] text-[#0d7cff] tracking-widest">DAILY EXECUTION</span>
+              <h2 class="text-lg font-bold">Weight Loss Daily Compliance Check</h2>
+            </div>
+            <span id="wlCheckCount" class="font-mono-num text-xs text-[#0d7cff] font-semibold">0 / 5 COMPLETE</span>
+          </div>
+          <div id="wlChecklist" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: SYSTEMS ==================== -->
+    <section id="page-systems" class="page-view bg-[#0b0e14] py-10 sm:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+        <div class="pb-6 border-b border-white/10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <p class="font-mono-num text-xs tracking-[0.16em] text-[#0d7cff] font-semibold mb-2">PAGE 02 // PERFORMANCE ARCHITECTURE</p>
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight">Five Integrated Lab Environments</h1>
+          </div>
+          <p class="text-sm text-[#9aa5b8] max-w-md">Switch bays to inspect energy splits, optical instrumentation specs, and direct integration with your goal.</p>
+        </div>
+
+        <div class="flex overflow-x-auto no-scrollbar border border-white/10 rounded-lg bg-[#050608] divide-x divide-white/10">
+          <button type="button" data-sys="strength" class="sys-tab shrink-0 flex-1 py-4 px-5 text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 border-b-2 border-[#e81e2c] bg-[#111620] text-white cursor-pointer whitespace-nowrap">
+            <span class="font-mono-num text-xs text-[#e81e2c]">01</span> Strength &amp; Velocity
+          </button>
+          <button type="button" data-sys="metabolic" class="sys-tab shrink-0 flex-1 py-4 px-5 text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 border-b-2 border-transparent text-[#9aa5b8] hover:text-white cursor-pointer whitespace-nowrap">
+            <span class="font-mono-num text-xs text-[#657187]">02</span> Metabolic VO2
+          </button>
+          <button type="button" data-sys="recovery" class="sys-tab shrink-0 flex-1 py-4 px-5 text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 border-b-2 border-transparent text-[#9aa5b8] hover:text-white cursor-pointer whitespace-nowrap">
+            <span class="font-mono-num text-xs text-[#657187]">03</span> Contrast Recovery
+          </button>
+          <button type="button" data-sys="dexa" class="sys-tab shrink-0 flex-1 py-4 px-5 text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 border-b-2 border-transparent text-[#9aa5b8] hover:text-white cursor-pointer whitespace-nowrap">
+            <span class="font-mono-num text-xs text-[#657187]">04</span> Body Comp DEXA
+          </button>
+          <button type="button" data-sys="agility" class="sys-tab shrink-0 flex-1 py-4 px-5 text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 border-b-2 border-transparent text-[#9aa5b8] hover:text-white cursor-pointer whitespace-nowrap">
+            <span class="font-mono-num text-xs text-[#657187]">05</span> Neural Agility
+          </button>
+        </div>
+
+        <div class="bg-[#050608] border border-white/10 rounded-xl p-6 md:p-8 grid md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-7 space-y-5">
+            <div class="flex items-center justify-between font-mono-num text-xs">
+              <span id="sysTag" class="text-[#e81e2c] font-semibold tracking-wider">HIGH-OUTPUT POWER</span>
+              <span id="sysCode" class="text-[#657187]">SYS-01</span>
+            </div>
+            <h2 id="sysTitle" class="text-2xl sm:text-3xl font-bold">Velocity-Based Strength Lab</h2>
+            <p id="sysDesc" class="text-sm text-[#9aa5b8] leading-relaxed"></p>
+            <div class="pt-1">
+              <div class="flex justify-between font-mono-num text-xs mb-2">
+                <span id="sysBlueLbl" class="text-[#0d7cff]"></span>
+                <span id="sysRedLbl" class="text-[#e81e2c]"></span>
+              </div>
+              <div class="h-2.5 bg-[#111620] rounded-sm flex gap-[2px] overflow-hidden">
+                <div id="sysBlueBar" class="bg-[#0d7cff] transition-all duration-300"></div>
+                <div id="sysRedBar" class="bg-[#e81e2c] transition-all duration-300"></div>
+              </div>
+            </div>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <a id="sysAction" href="#/protocols" data-route="protocols" class="route-link px-5 py-2.5 bg-[#0d7cff] hover:bg-[#2a8eff] text-white text-xs font-semibold rounded transition-colors">Launch Related Module →</a>
+              <a href="#/access" data-route="access" class="route-link px-5 py-2.5 border border-white/20 hover:border-[#e81e2c] text-xs font-semibold rounded transition-colors">Reserve This Bay</a>
+            </div>
+          </div>
+          <div class="md:col-span-5 grid grid-cols-2 gap-px bg-white/10 border border-white/10 rounded-lg overflow-hidden" id="sysSpecs"></div>
+        </div>
+
+        <!-- Hardware Matrix Table -->
+        <div class="bg-[#050608] border border-white/10 rounded-xl overflow-hidden">
+          <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between">
+            <h3 class="font-bold text-sm uppercase tracking-wider">Lab Hardware Matrix</h3>
+            <span class="font-mono-num text-[11px] text-[#657187]">5 ACTIVE BAYS</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs min-w-[640px]">
+              <thead class="bg-[#0b0e14] text-[#657187] font-mono-num uppercase text-[10px]">
+                <tr>
+                  <th class="py-3 px-5">System</th>
+                  <th class="py-3 px-5">Sampling Rate</th>
+                  <th class="py-3 px-5">Primary Metric</th>
+                  <th class="py-3 px-5">Best Goal</th>
+                  <th class="py-3 px-5">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/10 text-[#d0d8e8]">
+                <tr>
+                  <td class="py-3.5 px-5 font-semibold">SYS-01 Strength &amp; Velocity</td>
+                  <td class="py-3.5 px-5 font-mono-num">1,000 Hz</td>
+                  <td class="py-3.5 px-5">Concentric m/s &amp; peak N</td>
+                  <td class="py-3.5 px-5">Explosive Power</td>
+                  <td class="py-3.5 px-5 text-[#0d7cff] font-mono-num">ONLINE</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-5 font-semibold">SYS-02 Metabolic VO2</td>
+                  <td class="py-3.5 px-5 font-mono-num">500 Hz</td>
+                  <td class="py-3.5 px-5">VO2, RER, Lactate slope</td>
+                  <td class="py-3.5 px-5">Fat Loss &amp; Endurance</td>
+                  <td class="py-3.5 px-5 text-[#0d7cff] font-mono-num">ONLINE</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-5 font-semibold">SYS-03 Contrast Recovery</td>
+                  <td class="py-3.5 px-5 font-mono-num">250 Hz</td>
+                  <td class="py-3.5 px-5">Core temp &amp; HRV rebound</td>
+                  <td class="py-3.5 px-5">CNS Recovery</td>
+                  <td class="py-3.5 px-5 text-[#0d7cff] font-mono-num">ONLINE</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-5 font-semibold">SYS-04 Body Comp DEXA</td>
+                  <td class="py-3.5 px-5 font-mono-num">Dual-Energy</td>
+                  <td class="py-3.5 px-5">Body Fat %, Visceral &amp; Lean Mass</td>
+                  <td class="py-3.5 px-5">Weight Loss Tracking</td>
+                  <td class="py-3.5 px-5 text-[#e81e2c] font-mono-num">CALIBRATED</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-5 font-semibold">SYS-05 Neural Agility</td>
+                  <td class="py-3.5 px-5 font-mono-num">2,000 Hz IR</td>
+                  <td class="py-3.5 px-5">Reaction ms &amp; cut asymmetry</td>
+                  <td class="py-3.5 px-5">Speed &amp; Coordination</td>
+                  <td class="py-3.5 px-5 text-[#0d7cff] font-mono-num">ONLINE</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: BIOMETRICS ==================== -->
+    <section id="page-biometrics" class="page-view bg-[#050608] py-10 sm:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+        <div class="pb-6 border-b border-white/10 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div>
+            <p class="font-mono-num text-xs tracking-[0.16em] text-[#e81e2c] font-semibold mb-2">PAGE 03 // OPTICAL TELEMETRY</p>
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight">Dual-Channel Biometric Sensing</h1>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="scopePauseBtn" type="button" class="px-3.5 py-2 rounded bg-[#0b0e14] border border-white/15 hover:border-[#0d7cff] text-xs font-mono-num font-semibold cursor-pointer">PAUSE</button>
+            <div class="inline-flex bg-[#0b0e14] border border-white/10 rounded p-0.5 text-[11px] font-mono-num">
+              <button type="button" data-spd="0.5" class="scope-spd px-2.5 py-1.5 rounded text-[#9aa5b8] cursor-pointer">0.5×</button>
+              <button type="button" data-spd="1" class="scope-spd px-2.5 py-1.5 rounded bg-[#141a26] text-white cursor-pointer">1×</button>
+              <button type="button" data-spd="2" class="scope-spd px-2.5 py-1.5 rounded text-[#9aa5b8] cursor-pointer">2×</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[#0b0e14] border border-white/10 rounded-xl p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex overflow-x-auto no-scrollbar bg-[#050608] border border-white/10 rounded-lg p-1 gap-1">
+              <button type="button" data-mode="recovery" class="scope-btn shrink-0 px-3 py-1.5 text-xs font-semibold rounded text-[#9aa5b8] cursor-pointer">Recovery</button>
+              <button type="button" data-mode="fatburn" class="scope-btn shrink-0 px-3 py-1.5 text-xs font-semibold rounded text-[#9aa5b8] cursor-pointer">Fat Burn Z2</button>
+              <button type="button" data-mode="tempo" class="scope-btn shrink-0 px-3 py-1.5 text-xs font-semibold rounded bg-[#141a26] text-white cursor-pointer">Tempo</button>
+              <button type="button" data-mode="threshold" class="scope-btn shrink-0 px-3 py-1.5 text-xs font-semibold rounded text-[#9aa5b8] cursor-pointer">Threshold</button>
+              <button type="button" data-mode="peak" class="scope-btn shrink-0 px-3 py-1.5 text-xs font-semibold rounded text-[#9aa5b8] cursor-pointer">Peak</button>
+            </div>
+            <div class="flex items-center gap-4 text-xs text-[#9aa5b8]">
+              <span class="inline-flex items-center gap-1.5"><i class="w-2 h-2 rounded-full bg-[#0d7cff]"></i>HRV / Cardiac</span>
+              <span class="inline-flex items-center gap-1.5"><i class="w-2 h-2 rounded-full bg-[#e81e2c]"></i>Mechanical Power</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="scopeState" class="font-mono-num text-xs tracking-widest text-[#0d7cff]">STATE: AEROBIC TEMPO // BALANCED LOAD</span>
+            <span id="scopeBurn" class="font-mono-num text-xs text-[#e81e2c]">~610 kcal/hr burn</span>
+          </div>
+
+          <div class="bg-[#050608] border border-white/10 rounded-lg overflow-hidden">
+            <canvas id="scopeCanvas" class="w-full h-56 block"></canvas>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 pt-3 border-t border-white/10">
+            <div>
+              <span class="text-[11px] text-[#9aa5b8] block">Heart Rate</span>
+              <span id="mBpm" class="font-mono-num text-xl font-bold text-[#0d7cff]">146 BPM</span>
+            </div>
+            <div>
+              <span class="text-[11px] text-[#9aa5b8] block">HRV (RMSSD)</span>
+              <span id="mHrv" class="font-mono-num text-xl font-bold text-[#0d7cff]">58 ms</span>
+            </div>
+            <div>
+              <span class="text-[11px] text-[#9aa5b8] block">Power Output</span>
+              <span id="mWatts" class="font-mono-num text-xl font-bold text-[#e81e2c]">382 W</span>
+            </div>
+            <div>
+              <span class="text-[11px] text-[#9aa5b8] block">VO2 Demand</span>
+              <span id="mVo2" class="font-mono-num text-xl font-bold text-[#e81e2c]">74%</span>
+            </div>
+            <div>
+              <span class="text-[11px] text-[#9aa5b8] block">Fat Oxidation</span>
+              <span id="mFat" class="font-mono-num text-xl font-bold text-white">46%</span>
+            </div>
+            <div>
+              <span class="text-[11px] text-[#9aa5b8] block">Carb Oxidation</span>
+              <span id="mCarb" class="font-mono-num text-xl font-bold text-[#ff4552]">54%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Readiness Score Simulator -->
+        <div class="bg-[#0b0e14] border border-white/10 rounded-xl p-6 grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <span class="font-mono-num text-xs text-[#0d7cff] tracking-widest">CNS &amp; RECOVERY INDEX</span>
+              <h2 class="text-2xl font-bold mt-1">Daily Readiness Simulator</h2>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1.5">
+                <label for="rdSleep" class="font-semibold">Last Night Sleep</label>
+                <span id="rdSleepVal" class="font-mono-num text-[#0d7cff] font-bold">7.5 hrs</span>
+              </div>
+              <input id="rdSleep" type="range" min="3" max="10" step="0.5" value="7.5">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1.5">
+                <label for="rdRhr" class="font-semibold">Resting HR vs Baseline</label>
+                <span id="rdRhrVal" class="font-mono-num text-[#0d7cff] font-bold">+0 bpm</span>
+              </div>
+              <input id="rdRhr" type="range" min="-6" max="12" step="1" value="0">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1.5">
+                <label for="rdSore" class="font-semibold">Muscle Soreness (1 = Fresh, 10 = Wrecked)</label>
+                <span id="rdSoreVal" class="font-mono-num text-[#e81e2c] font-bold">3 / 10</span>
+              </div>
+              <input id="rdSore" type="range" class="accent-red" min="1" max="10" step="1" value="3">
+            </div>
+          </div>
+          <div class="lg:col-span-5 bg-[#050608] border border-white/10 rounded-xl p-6 text-center space-y-3">
+            <span class="font-mono-num text-[11px] text-[#657187] tracking-widest">READINESS SCORE</span>
+            <div id="rdScore" class="font-mono-num text-6xl font-bold text-[#0d7cff]">82</div>
+            <div id="rdBadge" class="inline-block px-3 py-1 rounded text-xs font-mono-num font-semibold bg-[#0d7cff]/15 text-[#0d7cff]">GREEN // HIGH OUTPUT</div>
+            <p id="rdAdvice" class="text-xs text-[#9aa5b8] leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: PROTOCOLS ==================== -->
+    <section id="page-protocols" class="page-view bg-[#0b0e14] py-10 sm:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+        <div class="pb-6 border-b border-white/10 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div>
+            <p class="font-mono-num text-xs tracking-[0.16em] text-[#0d7cff] font-semibold mb-2">PAGE 04 // INTERACTIVE WORKOUTS</p>
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight">Precision Training Protocols</h1>
+          </div>
+          <div class="w-full lg:w-72">
+            <input id="protSearch" type="search" placeholder="Search workouts (e.g. Tabata, fat, sprint)..." class="w-full px-3.5 py-2.5 bg-[#050608] border border-white/15 rounded-lg text-xs text-white placeholder-[#657187] focus:border-[#0d7cff] outline-none">
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex overflow-x-auto no-scrollbar gap-2 pb-1">
+            <button type="button" data-filter="all" class="flt-btn shrink-0 px-3.5 py-2 text-xs font-semibold rounded bg-[#0d7cff] text-white cursor-pointer">All (12)</button>
+            <button type="button" data-filter="weight-loss" class="flt-btn shrink-0 px-3.5 py-2 text-xs font-semibold rounded bg-[#050608] border border-[#e81e2c]/40 text-[#ff4552] cursor-pointer">Weight Loss</button>
+            <button type="button" data-filter="hiit" class="flt-btn shrink-0 px-3.5 py-2 text-xs font-semibold rounded bg-[#050608] border border-white/10 text-[#9aa5b8] cursor-pointer">HIIT</button>
+            <button type="button" data-filter="power" class="flt-btn shrink-0 px-3.5 py-2 text-xs font-semibold rounded bg-[#050608] border border-white/10 text-[#9aa5b8] cursor-pointer">Power</button>
+            <button type="button" data-filter="metabolic" class="flt-btn shrink-0 px-3.5 py-2 text-xs font-semibold rounded bg-[#050608] border border-white/10 text-[#9aa5b8] cursor-pointer">Metabolic</button>
+            <button type="button" data-filter="recovery" class="flt-btn shrink-0 px-3.5 py-2 text-xs font-semibold rounded bg-[#050608] border border-white/10 text-[#9aa5b8] cursor-pointer">Recovery</button>
+            <button type="button" data-filter="mobility" class="flt-btn shrink-0 px-3.5 py-2 text-xs font-semibold rounded bg-[#050608] border border-white/10 text-[#9aa5b8] cursor-pointer">Mobility</button>
+          </div>
+          <span id="protCount" class="font-mono-num text-xs text-[#657187]">Showing 12 protocols</span>
+        </div>
+
+        <div id="protGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 6: CALCULATORS ==================== -->
+    <section id="page-calculators" class="page-view bg-[#050608] py-10 sm:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+        <div class="pb-6 border-b border-white/10">
+          <p class="font-mono-num text-xs tracking-[0.16em] text-[#e81e2c] font-semibold mb-2">PAGE 05 // CALIBRATION SUITE</p>
+          <h1 class="text-3xl sm:text-5xl font-bold tracking-tight">Precision Performance Calculators</h1>
+        </div>
+
+        <div class="flex overflow-x-auto no-scrollbar gap-2 border-b border-white/10 pb-4">
+          <button type="button" data-calc="hr" class="calc-tab shrink-0 px-4 py-2 rounded text-xs font-semibold bg-[#0d7cff] text-white cursor-pointer">Heart Rate Zones</button>
+          <button type="button" data-calc="rm" class="calc-tab shrink-0 px-4 py-2 rounded text-xs font-semibold bg-[#0b0e14] border border-white/10 text-[#9aa5b8] cursor-pointer">1RM &amp; Load Table</button>
+          <button type="button" data-calc="bmi" class="calc-tab shrink-0 px-4 py-2 rounded text-xs font-semibold bg-[#0b0e14] border border-white/10 text-[#9aa5b8] cursor-pointer">BMI &amp; Body Ratio</button>
+          <button type="button" data-calc="burn" class="calc-tab shrink-0 px-4 py-2 rounded text-xs font-semibold bg-[#0b0e14] border border-white/10 text-[#9aa5b8] cursor-pointer">Calorie Burn</button>
+        </div>
+
+        <!-- HR Zones -->
+        <div id="calc-hr" class="calc-panel grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 bg-[#0b0e14] border border-white/10 rounded-xl p-6 space-y-6">
+            <div>
+              <div class="flex justify-between text-sm mb-2">
+                <label for="ageRange" class="font-semibold">Athlete Age</label>
+                <span id="ageVal" class="font-mono-num font-bold text-[#0d7cff]">28 yrs</span>
+              </div>
+              <input id="ageRange" type="range" min="16" max="75" value="28">
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-2">
+                <label for="rhrRange" class="font-semibold">Resting Heart Rate</label>
+                <span id="rhrVal" class="font-mono-num font-bold text-[#0d7cff]">54 bpm</span>
+              </div>
+              <input id="rhrRange" type="range" min="36" max="90" value="54">
+            </div>
+            <div class="grid grid-cols-2 gap-3 pt-3 border-t border-white/10">
+              <div>
+                <span class="text-[11px] font-mono-num text-[#657187] block">EST. MAX HR</span>
+                <span id="maxHrOut" class="font-mono-num text-lg font-bold">188 BPM</span>
+              </div>
+              <div>
+                <span class="text-[11px] font-mono-num text-[#657187] block">HR RESERVE</span>
+                <span id="hrrOut" class="font-mono-num text-lg font-bold text-[#e81e2c]">134 BPM</span>
+              </div>
+            </div>
+          </div>
+          <div id="zonesList" class="lg:col-span-7 space-y-3"></div>
+        </div>
+
+        <!-- 1RM Estimator -->
+        <div id="calc-rm" class="calc-panel hidden grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 bg-[#0b0e14] border border-white/10 rounded-xl p-6 space-y-6">
+            <div>
+              <div class="flex justify-between text-sm mb-2">
+                <label for="rmWeight" class="font-semibold">Weight Lifted (kg)</label>
+                <span id="rmWeightVal" class="font-mono-num font-bold text-[#e81e2c]">80 kg</span>
+              </div>
+              <input id="rmWeight" type="range" class="accent-red" min="20" max="260" step="2.5" value="80">
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-2">
+                <label for="rmReps" class="font-semibold">Reps Completed</label>
+                <span id="rmRepsVal" class="font-mono-num font-bold text-[#0d7cff]">6 reps</span>
+              </div>
+              <input id="rmReps" type="range" min="1" max="15" value="6">
+            </div>
+            <div class="grid grid-cols-2 gap-3 pt-3 border-t border-white/10">
+              <div>
+                <span class="text-[11px] font-mono-num text-[#657187] block">EST. 1RM (EPLEY)</span>
+                <span id="rmOutEpley" class="font-mono-num text-2xl font-bold text-[#e81e2c]">96.0 kg</span>
+              </div>
+              <div>
+                <span class="text-[11px] font-mono-num text-[#657187] block">EST. 1RM (BRZYCKI)</span>
+                <span id="rmOutBrz" class="font-mono-num text-2xl font-bold text-[#0d7cff]">93.0 kg</span>
+              </div>
+            </div>
+          </div>
+          <div id="rmTable" class="lg:col-span-7 grid sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- BMI & Ideal Weight -->
+        <div id="calc-bmi" class="calc-panel hidden grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 bg-[#0b0e14] border border-white/10 rounded-xl p-6 space-y-5">
+            <div>
+              <div class="flex justify-between text-sm mb-2">
+                <label for="bmiH" class="font-semibold">Height</label>
+                <span id="bmiHVal" class="font-mono-num font-bold text-[#0d7cff]">175 cm</span>
+              </div>
+              <input id="bmiH" type="range" min="140" max="210" value="175">
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-2">
+                <label for="bmiW" class="font-semibold">Weight</label>
+                <span id="bmiWVal" class="font-mono-num font-bold text-[#e81e2c]">78 kg</span>
+              </div>
+              <input id="bmiW" type="range" class="accent-red" min="40" max="150" value="78">
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-2">
+                <label for="bmiWaist" class="font-semibold">Waist Circumference</label>
+                <span id="bmiWaistVal" class="font-mono-num font-bold text-white">86 cm</span>
+              </div>
+              <input id="bmiWaist" type="range" min="55" max="140" value="86">
+            </div>
+          </div>
+          <div class="lg:col-span-7 bg-[#0b0e14] border border-white/10 rounded-xl p-6 space-y-5">
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div class="bg-[#050608] border border-white/10 rounded p-4">
+                <span class="text-[10px] font-mono-num text-[#657187] block">BMI INDEX</span>
+                <span id="bmiScore" class="font-mono-num text-3xl font-bold text-[#0d7cff]">25.5</span>
+                <span id="bmiCat" class="text-xs font-semibold text-[#ff4552] block mt-0.5">Slightly Over</span>
+              </div>
+              <div class="bg-[#050608] border border-white/10 rounded p-4">
+                <span class="text-[10px] font-mono-num text-[#657187] block">HEALTHY RANGE</span>
+                <span id="bmiRange" class="font-mono-num text-lg font-bold text-white block mt-1">56.7–76.3 kg</span>
+                <span class="text-[10px] text-[#657187]">BMI 18.5–24.9</span>
+              </div>
+              <div class="bg-[#050608] border border-white/10 rounded p-4">
+                <span class="text-[10px] font-mono-num text-[#657187] block">WAIST / HEIGHT</span>
+                <span id="bmiWhtr" class="font-mono-num text-2xl font-bold text-white">0.49</span>
+                <span id="bmiWhtrCat" class="text-xs font-semibold text-[#0d7cff] block mt-0.5">Healthy (&lt; 0.50)</span>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-[10px] font-mono-num text-[#657187] mb-1.5">
+                <span>15</span><span>18.5</span><span>25</span><span>30</span><span>40</span>
+              </div>
+              <div class="relative h-3 rounded" style="background: linear-gradient(90deg, #0d7cff 0%, #0d7cff 14%, #22c55e 16%, #22c55e 40%, #f59e0b 42%, #f59e0b 60%, #e81e2c 62%, #e81e2c 100%);">
+                <div id="bmiPin" class="absolute -top-1 w-1.5 h-5 bg-white rounded-sm shadow" style="left:42%"></div>
+              </div>
+            </div>
+            <p class="text-xs text-[#9aa5b8] leading-relaxed">
+              BMI doesn't separate muscle from body fat. Pair it with Waist-to-Height ratio (target under 0.50) or jump into the <a href="#/weight-loss" data-route="weight-loss" class="route-link text-[#0d7cff] underline">Weight Loss Lab</a> for a custom fat-loss roadmap.
+            </p>
+          </div>
+        </div>
+
+        <!-- Calorie Burn Estimator -->
+        <div id="calc-burn" class="calc-panel hidden grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 bg-[#0b0e14] border border-white/10 rounded-xl p-6 space-y-5">
+            <div>
+              <label for="burnAct" class="block text-xs font-semibold mb-1.5">Activity Type</label>
+              <select id="burnAct" class="w-full px-3 py-2.5 bg-[#050608] border border-white/15 rounded text-xs text-white focus:border-[#0d7cff] outline-none">
+                <option value="3.8">Brisk Walk (5.5 km/h)</option>
+                <option value="6.0">Strength Training (Moderate)</option>
+                <option value="8.0">Cycling (Moderate–Fast)</option>
+                <option value="9.8" selected>Running (10 km/h)</option>
+                <option value="11.0">HIIT / Jump Rope</option>
+                <option value="7.5">Rowing Machine</option>
+                <option value="7.0">Swimming Laps</option>
+              </select>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-2">
+                <label for="burnMin" class="font-semibold">Duration</label>
+                <span id="burnMinVal" class="font-mono-num font-bold text-[#0d7cff]">45 min</span>
+              </div>
+              <input id="burnMin" type="range" min="10" max="150" step="5" value="45">
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-2">
+                <label for="burnW" class="font-semibold">Body Weight</label>
+                <span id="burnWVal" class="font-mono-num font-bold text-[#e81e2c]">78 kg</span>
+              </div>
+              <input id="burnW" type="range" class="accent-red" min="40" max="150" value="78">
+            </div>
+          </div>
+          <div class="lg:col-span-7 bg-[#0b0e14] border border-white/10 rounded-xl p-6 space-y-5">
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div class="bg-[#050608] border border-[#e81e2c]/40 rounded p-4">
+                <span class="text-[10px] font-mono-num text-[#ff4552] block">EST. BURN</span>
+                <span id="burnKcal" class="font-mono-num text-3xl font-bold text-[#e81e2c]">573</span>
+                <span class="text-[10px] text-[#9aa5b8] block">kcal / session</span>
+              </div>
+              <div class="bg-[#050608] border border-white/10 rounded p-4">
+                <span class="text-[10px] font-mono-num text-[#657187] block">BURN RATE</span>
+                <span id="burnRate" class="font-mono-num text-2xl font-bold text-[#0d7cff]">12.7</span>
+                <span class="text-[10px] text-[#9aa5b8] block">kcal / min</span>
+              </div>
+              <div class="bg-[#050608] border border-white/10 rounded p-4">
+                <span class="text-[10px] font-mono-num text-[#657187] block">WEEKLY (4×)</span>
+                <span id="burnWk" class="font-mono-num text-2xl font-bold text-white">2,292</span>
+                <span id="burnFatEq" class="text-[10px] text-[#0d7cff] block">≈ 0.30 kg fat eq.</span>
+              </div>
+            </div>
+            <p class="text-xs text-[#9aa5b8]">Computed using standard MET expenditure (<span class="font-mono-num text-[#d0d8e8]">MET × weight (kg) × hours</span>). Combine with a modest dietary deficit inside the Weight Loss Lab for predictable results.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 7: NUTRITION ==================== -->
+    <section id="page-nutrition" class="page-view bg-[#0b0e14] py-10 sm:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+        <div class="pb-6 border-b border-white/10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <p class="font-mono-num text-xs tracking-[0.16em] text-[#0d7cff] font-semibold mb-2">PAGE 06 // FUELING &amp; HYDRATION</p>
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight">Nutrition &amp; Protein Matrix</h1>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-semibold">
+            <button type="button" data-goal="cut" class="nut-goal px-3.5 py-2 rounded bg-[#e81e2c] text-white cursor-pointer">Fat Loss Cut</button>
+            <button type="button" data-goal="recomp" class="nut-goal px-3.5 py-2 rounded bg-[#050608] border border-white/10 text-[#9aa5b8] cursor-pointer">Recomp</button>
+            <button type="button" data-goal="bulk" class="nut-goal px-3.5 py-2 rounded bg-[#050608] border border-white/10 text-[#9aa5b8] cursor-pointer">Lean Gain</button>
+          </div>
+        </div>
+
+        <!-- Protein & Hydration Calculator -->
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-5 bg-[#050608] border border-white/10 rounded-xl p-6 space-y-5">
+            <h2 class="text-lg font-bold">Protein &amp; Hydration Engine</h2>
+            <div>
+              <div class="flex justify-between text-xs mb-1.5">
+                <label for="nutW" class="font-semibold">Body Weight</label>
+                <span id="nutWVal" class="font-mono-num font-bold text-[#0d7cff]">78 kg</span>
+              </div>
+              <input id="nutW" type="range" min="40" max="150" value="78">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1.5">
+                <label for="nutTrain" class="font-semibold">Training Duration / Day</label>
+                <span id="nutTrainVal" class="font-mono-num font-bold text-[#e81e2c]">60 min</span>
+              </div>
+              <input id="nutTrain" type="range" class="accent-red" min="0" max="150" step="15" value="60">
+            </div>
+            <div class="grid grid-cols-2 gap-3 pt-3 border-t border-white/10">
+              <div class="bg-[#0b0e14] border border-white/10 rounded p-3">
+                <span class="text-[10px] font-mono-num text-[#657187] block">DAILY PROTEIN</span>
+                <span id="nutPro" class="font-mono-num text-xl font-bold text-[#e81e2c]">164 g</span>
+                <span id="nutProMeal" class="text-[10px] text-[#9aa5b8] block">~41 g × 4 meals</span>
+              </div>
+              <div class="bg-[#0b0e14] border border-white/10 rounded p-3">
+                <span class="text-[10px] font-mono-num text-[#657187] block">WATER TARGET</span>
+                <span id="nutWater" class="font-mono-num text-xl font-bold text-[#0d7cff]">3.6 L</span>
+                <span id="nutElec" class="text-[10px] text-[#9aa5b8] block">+1g sodium sweaty</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-[#050608] border border-white/10 rounded-xl p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-lg font-bold">Daily Meal Timing Blueprint</h2>
+              <span id="nutGoalLbl" class="font-mono-num text-[11px] text-[#ff4552] font-semibold">FAT LOSS CUT MODE</span>
+            </div>
+            <div id="mealBlueprint" class="grid sm:grid-cols-2 gap-3"></div>
+          </div>
+        </div>
+
+        <!-- High-Protein Food Swaps -->
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="font-mono-num text-xs text-[#0d7cff] tracking-widest">PROTEIN DENSITY</p>
+              <h2 class="text-2xl font-bold">High-Protein Food Matrix (per 100g)</h2>
+            </div>
+            <div class="flex gap-1.5 text-xs font-semibold">
+              <button type="button" data-food="all" class="food-flt px-3 py-1.5 rounded bg-[#0d7cff] text-white cursor-pointer">All</button>
+              <button type="button" data-food="veg" class="food-flt px-3 py-1.5 rounded bg-[#050608] border border-white/10 text-[#9aa5b8] cursor-pointer">Veg</button>
+              <button type="button" data-food="non-veg" class="food-flt px-3 py-1.5 rounded bg-[#050608] border border-white/10 text-[#9aa5b8] cursor-pointer">Non-Veg</button>
+              <button type="button" data-food="quick" class="food-flt px-3 py-1.5 rounded bg-[#050608] border border-white/10 text-[#9aa5b8] cursor-pointer">Quick</button>
+            </div>
+          </div>
+          <div id="foodGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 8: LAB ACCESS & FAQ ==================== -->
+    <section id="page-access" class="page-view bg-[#050608] py-10 sm:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5 space-y-5">
+            <p class="font-mono-num text-xs tracking-[0.16em] text-[#e81e2c] font-semibold">PAGE 07 // OPEN ACCESS LAB</p>
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-tight">No Subscriptions.<br>No Paywalls.<br><span class="text-[#0d7cff]">Pure Data.</span></h1>
+            <p class="text-[#9aa5b8] text-sm sm:text-base leading-relaxed">
+              Reserve a complimentary Raja'fitness baseline evaluation — including Weight Loss Cut onboarding, body comp scan, or VO2 assessment. Strictly scheduling, zero billing fields.
+            </p>
+            <div id="savedPassesWrap" class="hidden space-y-3 pt-4 border-t border-white/10">
+              <div class="flex items-center justify-between">
+                <span class="font-mono-num text-xs text-[#0d7cff] tracking-widest">YOUR SAVED PASSES</span>
+                <button id="clearPassesBtn" type="button" class="text-[11px] text-[#657187] hover:text-[#ff4552] cursor-pointer">Clear All</button>
+              </div>
+              <div id="savedPassesList" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <form id="labForm" class="bg-[#0b0e14] border border-white/10 rounded-xl p-6 sm:p-8 space-y-4" novalidate>
+              <h2 class="text-xl font-bold mb-1">Generate Free Lab Pass</h2>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="uName" class="block text-[11px] font-semibold uppercase tracking-wider text-[#9aa5b8] mb-1.5">Full Name</label>
+                  <input id="uName" type="text" placeholder="e.g. Arjun Mehta" class="w-full px-3.5 py-2.5 bg-[#050608] border border-white/15 rounded text-sm text-white focus:border-[#0d7cff] outline-none">
+                </div>
+                <div>
+                  <label for="uEmail" class="block text-[11px] font-semibold uppercase tracking-wider text-[#9aa5b8] mb-1.5">Email</label>
+                  <input id="uEmail" type="email" placeholder="athlete@example.com" class="w-full px-3.5 py-2.5 bg-[#050608] border border-white/15 rounded text-sm text-white focus:border-[#0d7cff] outline-none">
+                </div>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="uFocus" class="block text-[11px] font-semibold uppercase tracking-wider text-[#9aa5b8] mb-1.5">Primary Focus</label>
+                  <select id="uFocus" class="w-full px-3.5 py-2.5 bg-[#050608] border border-white/15 rounded text-sm text-white focus:border-[#0d7cff] outline-none">
+                    <option>Weight Loss &amp; Fat Cut</option>
+                    <option>Velocity Strength</option>
+                    <option>VO2 Conditioning</option>
+                    <option>Muscle Recomposition</option>
+                    <option>Contrast Recovery</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="uSlot" class="block text-[11px] font-semibold uppercase tracking-wider text-[#9aa5b8] mb-1.5">Preferred Time Slot</label>
+                  <select id="uSlot" class="w-full px-3.5 py-2.5 bg-[#050608] border border-white/15 rounded text-sm text-white focus:border-[#0d7cff] outline-none">
+                    <option>06:00 AM — Early Lab</option>
+                    <option>08:30 AM — Morning Sync</option>
+                    <option>05:30 PM — Peak Evening</option>
+                    <option>07:30 PM — Night Session</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="uBay" class="block text-[11px] font-semibold uppercase tracking-wider text-[#9aa5b8] mb-1.5">Lab Environment</label>
+                  <select id="uBay" class="w-full px-3.5 py-2.5 bg-[#050608] border border-white/15 rounded text-sm text-white focus:border-[#0d7cff] outline-none">
+                    <option>SYS-04 Body Comp DEXA</option>
+                    <option>SYS-02 Metabolic VO2</option>
+                    <option>SYS-01 Strength &amp; Velocity</option>
+                    <option>SYS-03 Contrast Recovery</option>
+                    <option>SYS-05 Neural Agility</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="uLevel" class="block text-[11px] font-semibold uppercase tracking-wider text-[#9aa5b8] mb-1.5">Experience Level</label>
+                  <select id="uLevel" class="w-full px-3.5 py-2.5 bg-[#050608] border border-white/15 rounded text-sm text-white focus:border-[#0d7cff] outline-none">
+                    <option>Beginner (Starting Out)</option>
+                    <option>Intermediate (1–3 yrs)</option>
+                    <option>Advanced / Athlete</option>
+                  </select>
+                </div>
+              </div>
+
+              <p id="formErr" class="text-xs text-[#e81e2c] min-h-[16px]"></p>
+              <button type="submit" id="submitBtn" class="w-full py-3 bg-[#e81e2c] hover:bg-[#ff2f3d] text-white text-sm font-semibold rounded transition-colors cursor-pointer">
+                Confirm Free Raja'fitness Pass
+              </button>
+
+              <div id="formOk" class="hidden space-y-4 pt-3 border-t border-white/10">
+                <div class="bg-[#050608] border border-[#0d7cff]/50 rounded-lg p-5 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono-num text-[11px] text-[#0d7cff] tracking-widest">PASS GENERATED // ZERO CHARGE</span>
+                    <span id="okCode" class="font-mono-num text-sm font-bold text-white">RF-000000</span>
+                  </div>
+                  <p id="okText" class="text-sm text-[#d0d8e8]"></p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" id="copyPassBtn" class="px-4 py-2 bg-[#0d7cff] hover:bg-[#2a8eff] text-white rounded text-xs font-semibold cursor-pointer">Copy Pass Code</button>
+                  <button type="button" id="resetPassBtn" class="px-4 py-2 border border-white/20 rounded text-xs font-semibold hover:border-[#0d7cff] cursor-pointer">Book Another Slot</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- FAQ Accordion -->
+        <div class="space-y-4 pt-4 border-t border-white/10">
+          <h2 class="text-2xl font-bold">Lab FAQ</h2>
+          <div id="faqList" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Interval Timer Modal (Available from every page) -->
+  <div id="timerModal" class="hidden fixed inset-0 z-50 bg-[#050608]/88 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-[#0b0e14] border border-white/15 rounded-xl p-6 flex flex-col items-center gap-5">
+      <div class="w-full flex justify-between items-start gap-3">
+        <div>
+          <span id="tCode" class="font-mono-num text-[11px] text-[#0d7cff] tracking-widest">PROT-01</span>
+          <h3 id="tTitle" class="text-lg font-bold leading-snug">Neural Sprint Repeats</h3>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="tSound" type="button" title="Toggle Audio Beeps" class="px-2.5 h-8 border border-white/15 rounded text-[11px] font-mono-num text-[#0d7cff] hover:border-[#0d7cff] cursor-pointer">SFX ON</button>
+          <button id="tClose" type="button" class="w-8 h-8 border border-white/15 rounded text-[#9aa5b8] hover:text-white cursor-pointer">✕</button>
+        </div>
+      </div>
+      <div class="relative w-48 h-48">
+        <svg viewBox="0 0 200 200" class="w-full h-full -rotate-90">
+          <circle cx="100" cy="100" r="86" fill="none" stroke="#141a26" stroke-width="10"/>
+          <circle id="tRing" cx="100" cy="100" r="86" fill="none" stroke="#e81e2c" stroke-width="10" stroke-linecap="round" stroke-dasharray="540.35" stroke-dashoffset="0"/>
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center">
+          <span id="tPhase" class="font-mono-num text-xs font-bold tracking-[0.16em] text-[#e81e2c]">WORK</span>
+          <span id="tClock" class="font-mono-num text-4xl font-bold">00:20</span>
+          <span id="tRound" class="font-mono-num text-[11px] text-[#657187] mt-1">ROUND 1 / 6</span>
+        </div>
+      </div>
+      <div id="tMeta" class="text-[11px] font-mono-num text-[#9aa5b8]">EST. 09:00 · ~110 kcal</div>
+      <div class="flex gap-2 w-full">
+        <button id="tStart" type="button" class="flex-1 py-2.5 bg-[#e81e2c] hover:bg-[#ff2f3d] text-white text-sm font-semibold rounded cursor-pointer">Start</button>
+        <button id="tSkip" type="button" class="px-4 py-2.5 border border-white/15 hover:border-[#0d7cff] text-xs font-semibold rounded cursor-pointer">Skip</button>
+        <button id="tReset" type="button" class="px-4 py-2.5 border border-white/15 text-xs font-semibold rounded cursor-pointer">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Persistent Footer -->
+  <footer class="bg-[#050608] border-t border-white/10 py-8 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-5 text-xs text-[#657187]">
+      <a href="#/" data-route="home" class="route-link flex items-center gap-2 text-white font-bold tracking-[0.14em]">
+        <span class="w-1.5 h-3 bg-[#0d7cff] skew-mark"></span>
+        <span class="w-1.5 h-4 bg-[#e81e2c] skew-mark"></span>
+        Raja'fitness
+      </a>
+      <div class="flex flex-wrap justify-center gap-4 uppercase tracking-wider text-[10px]">
+        <a href="#/weight-loss" data-route="weight-loss" class="route-link hover:text-[#ff4552]">Weight Loss</a>
+        <a href="#/systems" data-route="systems" class="route-link hover:text-white">Systems</a>
+        <a href="#/biometrics" data-route="biometrics" class="route-link hover:text-white">Biometrics</a>
+        <a href="#/protocols" data-route="protocols" class="route-link hover:text-white">Protocols</a>
+        <a href="#/calculators" data-route="calculators" class="route-link hover:text-white">Calculators</a>
+        <a href="#/nutrition" data-route="nutrition" class="route-link hover:text-white">Nutrition</a>
+        <a href="#/access" data-route="access" class="route-link hover:text-white">Access</a>
+      </div>
+      <span class="font-mono-num text-[10px]">OPEN-ACCESS PERFORMANCE LAB · NO PAYMENTS</span>
+    </div>
+  </footer>
+
+  <script>
+    // ---------- SPA MULTI-PAGE ROUTER ----------
+    const ROUTES = {
+      home: { el: 'page-home', title: "Raja'fitness — High-Tech Biometric Fitness Lab" },
+      'weight-loss': { el: 'page-weight-loss', title: "Raja'fitness — Weight Loss & Cut Lab" },
+      systems: { el: 'page-systems', title: "Raja'fitness — 5 Lab Systems" },
+      biometrics: { el: 'page-biometrics', title: "Raja'fitness — Biometrics & Readiness" },
+      protocols: { el: 'page-protocols', title: "Raja'fitness — Protocol Library" },
+      calculators: { el: 'page-calculators', title: "Raja'fitness — Precision Calculators" },
+      nutrition: { el: 'page-nutrition', title: "Raja'fitness — Nutrition & Protein Matrix" },
+      access: { el: 'page-access', title: "Raja'fitness — Open Lab Pass" }
+    };
+    let currentRoute = 'home';
+
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconPath = document.getElementById('menuIconPath');
+    document.getElementById('menuToggle').addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('hidden');
+      menuIconPath.setAttribute('d', open ? 'M4 6h16M4 12h16M4 18h16' : 'M6 18L18 6M6 6l12 12');
+    });
+
+    function navigate(route, pushHash = true) {
+      const key = ROUTES[route] ? route : 'home';
+      currentRoute = key;
+      document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+      document.getElementById(ROUTES[key].el).classList.add('active');
+      document.title = ROUTES[key].title;
+      document.querySelectorAll('.nav-link').forEach(a => a.classList.toggle('active', a.dataset.route === key));
+      document.querySelectorAll('.mob-link').forEach(a => {
+        const on = a.dataset.route === key;
+        a.classList.toggle('text-white', on);
+        a.classList.toggle('bg-[#141a26]', on);
+      });
+      mobileMenu.classList.add('hidden');
+      menuIconPath.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+      if (pushHash) {
+        const target = key === 'home' ? '#/' : `#/${key}`;
+        if (window.location.hash !== target) history.pushState(null, '', target);
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (key === 'biometrics') setTimeout(fitScopeCanvas, 20);
+      if (key === 'weight-loss') setTimeout(drawWlChart, 20);
+    }
+
+    document.addEventListener('click', e => {
+      const link = e.target.closest('.route-link');
+      if (link && link.dataset.route) {
+        e.preventDefault();
+        navigate(link.dataset.route, true);
+      }
+    });
+
+    function routeFromHash() {
+      const h = (window.location.hash || '').replace(/^#\/?/, '').trim();
+      navigate(ROUTES[h] ? h : 'home', false);
+    }
+    window.addEventListener('hashchange', routeFromHash);
+
+    // Subtle live hero telemetry flicker
+    setInterval(() => {
+      if (currentRoute !== 'home') return;
+      document.getElementById('heroSync').textContent = (93.8 + Math.random() * 1.4).toFixed(1) + '%';
+      document.getElementById('heroWatts').textContent = (1120 + Math.floor(Math.random() * 68)).toLocaleString() + ' W';
+      document.getElementById('heroFat').textContent = (65 + Math.floor(Math.random() * 6)) + '% FAT';
+    }, 1800);
+
+    // ---------- PROTOCOLS DATA (12 ITEMS) ----------
+    const PROTS = [
+      { id:'p1', code:'WL-01', cat:'weight-loss', diff:'Moderate', kcal:280, title:'Metabolic Torch EMOM', desc:'Alternating kettlebell swings and burpees engineered for high EPOC fat burn.', work:40, rest:20, rounds:10, b:33, r:67 },
+      { id:'p2', code:'WL-02', cat:'weight-loss', diff:'All Levels', kcal:320, title:'Zone 2 Fat-Ox Intervals', desc:'Sustained aerobic bursts holding 65% HRR to maximize lipid oxidation.', work:180, rest:60, rounds:6, b:75, r:25 },
+      { id:'p3', code:'WL-03', cat:'weight-loss', diff:'Intense', kcal:240, title:'Tabata Shred 20/10', desc:'Classic high-density metabolic finisher to spike calorie burn post-lifting.', work:20, rest:10, rounds:8, b:33, r:67 },
+      { id:'p4', code:'HIIT-01', cat:'hiit', diff:'Intense', kcal:295, title:'Assault Bike Redline', desc:'All-out anaerobic intervals followed by deep nasal recovery.', work:30, rest:60, rounds:8, b:67, r:33 },
+      { id:'p5', code:'HIIT-02', cat:'hiit', diff:'Moderate', kcal:250, title:'Rope Wave Conditioning', desc:'Upper-body power endurance circuits keeping heart rate in Zone 4.', work:35, rest:25, rounds:8, b:42, r:58 },
+      { id:'p6', code:'PWR-01', cat:'power', diff:'Advanced', kcal:190, title:'Neural Sprint Repeats', desc:'Max-velocity bursts for explosive rate of force development.', work:20, rest:70, rounds:6, b:65, r:35 },
+      { id:'p7', code:'PWR-02', cat:'power', diff:'Advanced', kcal:210, title:'Velocity Cluster Sets', desc:'Crisp pneumatic triples with strict concentric speed cutoffs.', work:30, rest:90, rounds:6, b:70, r:30 },
+      { id:'p8', code:'MET-01', cat:'metabolic', diff:'Intense', kcal:310, title:'Threshold 40/20 Engine', desc:'High-density VO2 repeatability across your lactate redline.', work:40, rest:20, rounds:8, b:33, r:67 },
+      { id:'p9', code:'MET-02', cat:'metabolic', diff:'Moderate', kcal:260, title:'Aerobic Surge Cadence', desc:'Zone 3 steady drive interrupted by 30s clearance surges.', work:30, rest:90, rounds:5, b:75, r:25 },
+      { id:'p10', code:'REC-01', cat:'recovery', diff:'All Levels', kcal:45, title:'Box Breath Vagal Reset', desc:'Autonomic down-regulation cycling steady inhale/hold/exhale.', work:16, rest:16, rounds:10, b:90, r:10 },
+      { id:'p11', code:'REC-02', cat:'recovery', diff:'All Levels', kcal:60, title:'Thermal Contrast Flush', desc:'Guided infrared crimson heat and cobalt cold switching.', work:60, rest:80, rounds:3, b:50, r:50 },
+      { id:'p12', code:'MOB-01', cat:'mobility', diff:'All Levels', kcal:85, title:'Hip & Spine Decompression', desc:'Controlled articular rotations and end-range thoracic openers.', work:45, rest:15, rounds:8, b:80, r:20 }
+    ];
+
+    function protCardHtml(p) {
+      const tagColor = (p.cat === 'weight-loss' || p.cat === 'power' || p.cat === 'hiit') ? 'text-[#ff4552]' : 'text-[#0d7cff]';
+      return `
+        <div class="bg-[#050608] border border-white/10 hover:border-white/25 rounded-xl p-5 flex flex-col justify-between gap-4 transition-colors">
+          <div>
+            <div class="flex justify-between font-mono-num text-[10px] mb-2">
+              <span class="${tagColor} uppercase font-semibold">${p.cat.replace('-', ' ')} · ${p.diff}</span>
+              <span class="text-[#657187]">${p.rounds} RND · ~${p.kcal} kcal</span>
+            </div>
+            <h3 class="font-bold text-base sm:text-lg mb-1">${p.title}</h3>
+            <p class="text-xs text-[#9aa5b8] leading-relaxed">${p.desc}</p>
+          </div>
+          <div class="space-y-2.5">
+            <div class="flex justify-between font-mono-num text-[10px] text-[#657187]">
+              <span>WORK ${p.work}s</span><span>REST ${p.rest}s</span>
+            </div>
+            <div class="h-1 bg-[#141a26] flex gap-[2px] rounded-sm overflow-hidden">
+              <div class="bg-[#0d7cff]" style="width:${p.b}%"></div>
+              <div class="bg-[#e81e2c]" style="width:${p.r}%"></div>
+            </div>
+            <button type="button" data-pid="${p.id}" class="open-t w-full py-2 border border-white/15 hover:border-[#0d7cff] hover:bg-[#0d7cff]/10 text-xs font-semibold rounded transition-colors cursor-pointer">Launch Timer</button>
+          </div>
+        </div>`;
+    }
+
+    let activeProtFilter = 'all';
+    function renderProts() {
+      const q = (document.getElementById('protSearch').value || '').trim().toLowerCase();
+      const list = PROTS.filter(p => {
+        const matchCat = activeProtFilter === 'all' || p.cat === activeProtFilter;
+        const matchQ = !q || p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.cat.includes(q);
+        return matchCat && matchQ;
+      });
+      document.getElementById('protCount').textContent = `Showing ${list.length} protocol${list.length === 1 ? '' : 's'}`;
+      document.getElementById('protGrid').innerHTML = list.length
+        ? list.map(protCardHtml).join('')
+        : `<div class="sm:col-span-2 lg:col-span-3 text-center py-10 text-sm text-[#657187] bg-[#050608] border border-white/10 rounded-xl">No protocols matched "${q}".</div>`;
+    }
+    document.querySelectorAll('.flt-btn').forEach(b => b.addEventListener('click', () => {
+      activeProtFilter = b.dataset.filter;
+      document.querySelectorAll('.flt-btn').forEach(x => {
+        x.classList.remove('bg-[#0d7cff]', 'text-white');
+        x.classList.add('bg-[#050608]', 'text-[#9aa5b8]');
+      });
+      b.classList.add('bg-[#0d7cff]', 'text-white');
+      b.classList.remove('bg-[#050608]', 'text-[#9aa5b8]');
+      renderProts();
+    }));
+    document.getElementById('protSearch').addEventListener('input', renderProts);
+    renderProts();
+
+    // Render featured weight-loss protocols on Weight Loss page
+    document.getElementById('wlProtGrid').innerHTML = PROTS.filter(p => p.cat === 'weight-loss').map(protCardHtml).join('');
+
+    // Delegated open-timer handler across all pages
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('.open-t');
+      if (btn) {
+        const p = PROTS.find(x => x.id === btn.dataset.pid);
+        if (p) openTimer(p);
+      }
+    });
+
+    // ---------- INTERVAL TIMER MODAL + OPTIONAL WEB AUDIO ----------
+    const CIRC = 2 * Math.PI * 86;
+    let ts = { p: null, rnd: 1, ph: 'work', rem: 0, tot: 1, run: false, id: null, sfx: true };
+    let audioCtx = null;
+    function beep(freq = 880, dur = 0.12) {
+      if (!ts.sfx) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine'; osc.frequency.value = freq;
+        gain.gain.value = 0.08;
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + dur);
+      } catch (_) {}
+    }
+    const modal = document.getElementById('timerModal');
+    function fmt(s) { return `${String(Math.floor(Math.max(0, s) / 60)).padStart(2, '0')}:${String(Math.max(0, s) % 60).padStart(2, '0')}`; }
+    function paintT() {
+      const work = ts.ph === 'work';
+      document.getElementById('tPhase').textContent = ts.ph.toUpperCase();
+      document.getElementById('tPhase').style.color = work ? '#e81e2c' : '#0d7cff';
+      document.getElementById('tRing').style.stroke = work ? '#e81e2c' : '#0d7cff';
+      document.getElementById('tRing').style.strokeDashoffset = String(CIRC * (1 - ts.rem / ts.tot));
+      document.getElementById('tClock').textContent = fmt(ts.rem);
+      document.getElementById('tRound').textContent = `ROUND ${ts.rnd} / ${ts.p.rounds}`;
+      document.getElementById('tStart').textContent = ts.run ? 'Pause' : 'Start';
+    }
+    function stopT() { ts.run = false; if (ts.id) clearInterval(ts.id); ts.id = null; }
+    function resetT() { stopT(); ts.rnd = 1; ts.ph = 'work'; ts.rem = ts.p.work; ts.tot = ts.p.work; paintT(); }
+    function nextPh() {
+      if (ts.ph === 'work') {
+        if (ts.rnd >= ts.p.rounds) {
+          stopT(); ts.ph = 'done'; ts.rem = 0; beep(1046, 0.25);
+          document.getElementById('tPhase').textContent = 'DONE';
+          document.getElementById('tClock').textContent = '00:00';
+          document.getElementById('tRing').style.strokeDashoffset = String(CIRC);
+          document.getElementById('tStart').textContent = 'Restart';
+          return;
+        }
+        ts.ph = 'rest'; ts.rem = ts.p.rest; ts.tot = ts.p.rest; beep(520, 0.14);
+      } else {
+        ts.rnd++; ts.ph = 'work'; ts.rem = ts.p.work; ts.tot = ts.p.work; beep(880, 0.14);
+      }
+      paintT();
+    }
+    function openTimer(p) {
+      ts.p = p;
+      document.getElementById('tCode').textContent = p.code;
+      document.getElementById('tTitle').textContent = p.title;
+      const totSec = (p.work + p.rest) * p.rounds;
+      document.getElementById('tMeta').textContent = `TOTAL ${fmt(totSec)} · ~${p.kcal} kcal`;
+      resetT();
+      modal.classList.remove('hidden');
+    }
+    document.getElementById('tClose').onclick = () => { stopT(); modal.classList.add('hidden'); };
+    document.getElementById('tSound').onclick = e => {
+      ts.sfx = !ts.sfx;
+      e.target.textContent = ts.sfx ? 'SFX ON' : 'MUTED';
+      e.target.classList.toggle('text-[#0d7cff]', ts.sfx);
+      e.target.classList.toggle('text-[#657187]', !ts.sfx);
+    };
+    document.getElementById('tStart').onclick = () => {
+      if (ts.run) { stopT(); paintT(); }
+      else {
+        if (ts.ph === 'done') resetT();
+        ts.run = true; beep(880, 0.08); paintT();
+        ts.id = setInterval(() => { ts.rem--; if (ts.rem <= 0) nextPh(); else paintT(); }, 1000);
+      }
+    };
+    document.getElementById('tSkip').onclick = () => nextPh();
+    document.getElementById('tReset').onclick = () => resetT();
+
+    // ---------- WEIGHT LOSS & CUT LAB ----------
+    let wlState = { sex: 'male', pace: 0.5, macro: 'highpro', curW: 82, goalW: 72 };
+    const MACROS = {
+      highpro: { p: 0.40, c: 0.35, f: 0.25 },
+      balanced: { p: 0.30, c: 0.45, f: 0.25 },
+      lowcarb: { p: 0.40, c: 0.20, f: 0.40 }
+    };
+
+    function calcWeightLoss() {
+      const curW = +document.getElementById('wlCurW').value;
+      const goalW = +document.getElementById('wlGoalW').value;
+      const h = +document.getElementById('wlHeight').value;
+      const age = +document.getElementById('wlAge').value;
+      const act = +document.getElementById('wlActivity').value;
+      wlState.curW = curW; wlState.goalW = goalW;
+
+      document.getElementById('wlCurWVal').textContent = curW + ' kg';
+      document.getElementById('wlGoalWVal').textContent = goalW + ' kg';
+      document.getElementById('wlHeightVal').textContent = h + ' cm';
+      document.getElementById('wlAgeVal').textContent = age + ' yrs';
+
+      const bmr = Math.round(10 * curW + 6.25 * h - 5 * age + (wlState.sex === 'male' ? 5 : -161));
+      const tdee = Math.round(bmr * act);
+      const isCut = goalW < curW;
+      const isBulk = goalW > curW;
+      const deltaKg = Math.abs(curW - goalW);
+      const rawDef = Math.round((wlState.pace * 7700) / 7);
+      let dailyDef = 0;
+      if (isCut) dailyDef = -rawDef;
+      else if (isBulk) dailyDef = Math.round(rawDef * 0.5);
+
+      const minFloor = wlState.sex === 'male' ? 1500 : 1200;
+      const rawTarget = tdee + dailyDef;
+      const target = isCut ? Math.max(minFloor, rawTarget) : rawTarget;
+      const effDef = target - tdee;
+      const weeks = deltaKg > 0 ? Math.max(1, Math.ceil((deltaKg * 7700) / Math.max(100, Math.abs(effDef) * 7))) : 0;
+
+      const d = new Date();
+      d.setDate(d.getDate() + weeks * 7);
+      const goalDate = weeks ? d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : 'At Goal';
+
+      const maxHr = Math.round(208 - 0.7 * age);
+      const rhr = 58;
+      const z2Lo = Math.round(rhr + (maxHr - rhr) * 0.6);
+      const z2Hi = Math.round(rhr + (maxHr - rhr) * 0.7);
+
+      document.getElementById('wlBmr').textContent = bmr.toLocaleString();
+      document.getElementById('wlTdee').textContent = tdee.toLocaleString();
+      document.getElementById('wlTarget').textContent = target.toLocaleString();
+      document.getElementById('wlDeficit').textContent = (effDef > 0 ? '+' : '') + effDef.toLocaleString();
+      document.getElementById('wlWeeks').textContent = weeks ? `${weeks} wks` : '0 wks';
+      document.getElementById('wlGoalDate').textContent = goalDate;
+      document.getElementById('wlZone2').textContent = `${z2Lo}–${z2Hi}`;
+      document.getElementById('wlDeltaBadge').textContent = isCut ? `-${deltaKg.toFixed(1)} kg cut` : isBulk ? `+${deltaKg.toFixed(1)} kg gain` : 'Maintenance';
+      document.getElementById('wlSteps').textContent = (isCut ? (wlState.pace >= 0.75 ? 12000 : 10000) : 8000).toLocaleString() + ' steps';
+      document.getElementById('wlWater').textContent = (curW * 0.04).toFixed(1) + ' L / day';
+      document.getElementById('wlCardio').textContent = isCut ? (wlState.pace >= 0.75 ? '240 min / wk' : '180 min / wk') : '90 min / wk';
+
+      const note = document.getElementById('wlSafetyNote');
+      if (isCut && rawTarget < minFloor) {
+        note.textContent = `Safeguard applied: target floored at ${minFloor} kcal/day to protect muscle mass and metabolic health.`;
+        note.className = 'text-[11px] text-[#ff4552] mt-2.5 leading-relaxed';
+      } else if (isCut && wlState.pace >= 1.0) {
+        note.textContent = 'Aggressive cut pace: keep protein high and prioritize 7.5+ hrs sleep to preserve lean tissue.';
+        note.className = 'text-[11px] text-[#f59e0b] mt-2.5 leading-relaxed';
+      } else if (isBulk) {
+        note.textContent = 'Target is above current weight — switched automatically to a lean surplus projection.';
+        note.className = 'text-[11px] text-[#0d7cff] mt-2.5 leading-relaxed';
+      } else {
+        note.textContent = 'Sustainable deficit calibrated for steady fat oxidation while maintaining training strength.';
+        note.className = 'text-[11px] text-[#0d7cff] mt-2.5 leading-relaxed';
+      }
+
+      // Macros
+      const m = MACROS[wlState.macro];
+      const pG = Math.round((target * m.p) / 4);
+      const cG = Math.round((target * m.c) / 4);
+      const fG = Math.round((target * m.f) / 9);
+      document.getElementById('mBarP').style.width = m.p * 100 + '%';
+      document.getElementById('mBarC').style.width = m.c * 100 + '%';
+      document.getElementById('mBarF').style.width = m.f * 100 + '%';
+      document.getElementById('mOutP').textContent = pG + ' g';
+      document.getElementById('mOutC').textContent = cG + ' g';
+      document.getElementById('mOutF').textContent = fG + ' g';
+      document.getElementById('mPctP').textContent = `${Math.round(m.p * 100)}% · ${pG * 4} kcal`;
+      document.getElementById('mPctC').textContent = `${Math.round(m.c * 100)}% · ${cG * 4} kcal`;
+      document.getElementById('mPctF').textContent = `${Math.round(m.f * 100)}% · ${fG * 9} kcal`;
+
+      wlState._weeks = weeks || 8;
+      wlState._effDef = effDef;
+      drawWlChart();
+    }
+
+    function drawWlChart() {
+      const cv = document.getElementById('wlCanvas');
+      if (!cv) return;
+      const rect = cv.getBoundingClientRect();
+      if (!rect.width) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = rect.width, H = 224;
+      cv.width = W * dpr; cv.height = H * dpr;
+      const ctx = cv.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+
+      const pad = { l: 46, r: 20, t: 20, b: 30 };
+      const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+      const startW = wlState.curW, endW = wlState.goalW;
+      const weeks = Math.max(4, wlState._weeks || 12);
+      const lo = Math.min(startW, endW) - 2, hi = Math.max(startW, endW) + 2;
+
+      // Grid lines
+      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+      ctx.lineWidth = 1;
+      ctx.font = '11px ui-monospace, monospace';
+      ctx.fillStyle = '#657187';
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.t + (ph * i) / 4;
+        const val = hi - ((hi - lo) * i) / 4;
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
+        ctx.fillText(val.toFixed(0) + ' kg', 4, y + 4);
+      }
+
+      // Dashed target line
+      const ty = pad.t + ph * ((hi - endW) / (hi - lo));
+      ctx.save();
+      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = 'rgba(232,30,44,0.6)';
+      ctx.beginPath(); ctx.moveTo(pad.l, ty); ctx.lineTo(W - pad.r, ty); ctx.stroke();
+      ctx.restore();
+
+      // Build smooth slight exponential curve (realistic metabolic adaptation)
+      const pts = [];
+      for (let i = 0; i <= weeks; i++) {
+        const frac = i / weeks;
+        const ease = 1 - Math.pow(1 - frac, 1.18);
+        const w = startW + (endW - startW) * ease;
+        const x = pad.l + frac * pw;
+        const y = pad.t + ph * ((hi - w) / (hi - lo));
+        pts.push([x, y, w, i]);
+      }
+
+      // Gradient fill under line
+      const grad = ctx.createLinearGradient(0, pad.t, 0, pad.t + ph);
+      grad.addColorStop(0, 'rgba(13,124,255,0.28)');
+      grad.addColorStop(1, 'rgba(13,124,255,0.0)');
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pad.t + ph);
+      pts.forEach(p => ctx.lineTo(p[0], p[1]));
+      ctx.lineTo(pts[pts.length - 1][0], pad.t + ph);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Trajectory line
+      ctx.beginPath();
+      ctx.strokeStyle = '#0d7cff';
+      ctx.lineWidth = 2.5;
+      pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]));
+      ctx.stroke();
+
+      // Milestone dots (start, mid, end)
+      [0, Math.floor(weeks / 2), weeks].forEach((idx, j) => {
+        const p = pts[Math.min(idx, pts.length - 1)];
+        ctx.beginPath();
+        ctx.arc(p[0], p[1], 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = j === 2 ? '#e81e2c' : '#0d7cff';
+        ctx.fill();
+        ctx.strokeStyle = '#f4f6fa';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      });
+
+      // X-axis labels
+      ctx.fillStyle = '#657187';
+      ctx.fillText('NOW', pad.l, H - 8);
+      ctx.fillText(`WK ${Math.floor(weeks / 2)}`, pad.l + pw / 2 - 16, H - 8);
+      ctx.fillText(`WK ${weeks}`, W - pad.r - 36, H - 8);
+    }
+
+    document.querySelectorAll('.wl-sex').forEach(b => b.addEventListener('click', () => {
+      wlState.sex = b.dataset.sex;
+      document.querySelectorAll('.wl-sex').forEach(x => {
+        const on = x.dataset.sex === wlState.sex;
+        x.classList.toggle('bg-[#0d7cff]', on);
+        x.classList.toggle('text-white', on);
+        x.classList.toggle('text-[#9aa5b8]', !on);
+      });
+      calcWeightLoss();
+    }));
+    document.querySelectorAll('.wl-pace').forEach(b => b.addEventListener('click', () => {
+      wlState.pace = +b.dataset.pace;
+      document.querySelectorAll('.wl-pace').forEach(x => {
+        const on = +x.dataset.pace === wlState.pace;
+        x.classList.toggle('bg-[#e81e2c]', on);
+        x.classList.toggle('border-[#e81e2c]', on);
+        x.classList.toggle('text-white', on);
+        x.classList.toggle('bg-[#050608]', !on);
+        x.classList.toggle('border-white/10', !on);
+        x.classList.toggle('text-[#9aa5b8]', !on);
+      });
+      calcWeightLoss();
+    }));
+    document.querySelectorAll('.wl-macro').forEach(b => b.addEventListener('click', () => {
+      wlState.macro = b.dataset.macro;
+      document.querySelectorAll('.wl-macro').forEach(x => {
+        const on = x.dataset.macro === wlState.macro;
+        x.classList.toggle('bg-[#0d7cff]', on);
+        x.classList.toggle('text-white', on);
+        x.classList.toggle('bg-[#050608]', !on);
+        x.classList.toggle('text-[#9aa5b8]', !on);
+        x.classList.toggle('border', !on);
+        x.classList.toggle('border-white/10', !on);
+      });
+      calcWeightLoss();
+    }));
+    ['wlCurW', 'wlGoalW', 'wlHeight', 'wlAge', 'wlActivity'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcWeightLoss);
+    });
+    window.addEventListener('resize', () => {
+      if (currentRoute === 'weight-loss') drawWlChart();
+      if (currentRoute === 'biometrics') fitScopeCanvas();
+    });
+
+    // Weight Loss Daily Checklist (saved in localStorage)
+    const WL_TASKS = [
+      { id: 'c1', label: 'Hit Calorie Target', sub: 'Within ±100 kcal' },
+      { id: 'c2', label: 'Protein Floor', sub: '1.6–2.0 g / kg' },
+      { id: 'c3', label: '10k NEAT Steps', sub: 'Active walking' },
+      { id: 'c4', label: '3L+ Hydration', sub: 'Water & electrolytes' },
+      { id: 'c5', label: '7.5h Sleep Sync', sub: 'Cortisol control' }
+    ];
+    let wlDone = JSON.parse(localStorage.getItem('rf_wl_checks') || '{}');
+    function renderWlChecks() {
+      const doneCnt = WL_TASKS.filter(t => wlDone[t.id]).length;
+      document.getElementById('wlCheckCount').textContent = `${doneCnt} / ${WL_TASKS.length} COMPLETE`;
+      document.getElementById('wlChecklist').innerHTML = WL_TASKS.map(t => {
+        const on = !!wlDone[t.id];
+        return `
+          <button type="button" data-cid="${t.id}" class="wl-chk text-left p-3.5 rounded-lg border transition-colors cursor-pointer ${on ? 'bg-[#0d7cff]/15 border-[#0d7cff]' : 'bg-[#050608] border-white/10 hover:border-white/25'}">
+            <div class="flex items-center justify-between mb-1">
+              <span class="w-4 h-4 rounded-sm border flex items-center justify-center text-[10px] ${on ? 'bg-[#0d7cff] border-[#0d7cff] text-white' : 'border-white/30'}">${on ? '✓' : ''}</span>
+              <span class="font-mono-num text-[9px] ${on ? 'text-[#0d7cff]' : 'text-[#657187]'}">${on ? 'DONE' : 'OPEN'}</span>
+            </div>
+            <span class="block text-xs font-semibold text-white">${t.label}</span>
+            <span class="block text-[10px] text-[#9aa5b8]">${t.sub}</span>
+          </button>`;
+      }).join('');
+      document.querySelectorAll('.wl-chk').forEach(b => b.addEventListener('click', () => {
+        wlDone[b.dataset.cid] = !wlDone[b.dataset.cid];
+        localStorage.setItem('rf_wl_checks', JSON.stringify(wlDone));
+        renderWlChecks();
+      }));
+    }
+    renderWlChecks();
+    calcWeightLoss();
+
+    // ---------- SYSTEMS (5 LAB BAYS) ----------
+    const SYS = {
+      strength: {
+        code: 'SYS-01', tag: 'HIGH-OUTPUT POWER', tagCls: 'text-[#e81e2c]',
+        title: 'Velocity-Based Strength Lab',
+        desc: 'Pneumatic resistance cables and optical bar-tracking racks measure concentric velocity, peak force, and power drop-off rep by rep. Training stops the exact moment CNS fatigue erodes explosive speed.',
+        bLbl: 'CONTROL & STABILITY · 35%', rLbl: 'PEAK POWER · 65%', bPct: 35, rPct: 65,
+        route: 'calculators', cta: 'Open 1RM Load Calculator →',
+        specs: [['Force Res.', '0.2 N / 1 kHz'], ['Profile', 'Isokinetic'], ['Velocity', '0.75–1.15 m/s'], ['Latency', '< 4 ms']]
+      },
+      metabolic: {
+        code: 'SYS-02', tag: 'VO2 & LACTATE ENGINE', tagCls: 'text-[#0d7cff]',
+        title: 'VO2 & Metabolic Engine',
+        desc: 'Curved self-propelled treadmills paired with continuous optical HR and breath cadence analysis map your aerobic ceiling against fat oxidation crossover and lactate clearance in real time.',
+        bLbl: 'AEROBIC BASE · 60%', rLbl: 'THRESHOLD DRIVE · 40%', bPct: 60, rPct: 40,
+        route: 'weight-loss', cta: 'Open Weight Loss Lab →',
+        specs: [['Sensor Rate', '500 Hz array'], ['Capture', 'Split watts'], ['Target HR', '84–92% HRR'], ['Protocol', 'Peak ramp']]
+      },
+      recovery: {
+        code: 'SYS-03', tag: 'THERMAL & VAGAL RESET', tagCls: 'text-[#0d7cff]',
+        title: 'Contrast Recovery Suite',
+        desc: 'Alternating deep cobalt cold exposure and infrared crimson heat bays accelerate vascular flushing, restore HRV balance, and prepare neuromuscular pathways for your next peak block.',
+        bLbl: 'COLD / HRV · 75%', rLbl: 'INFRARED HEAT · 25%', bPct: 75, rPct: 25,
+        route: 'biometrics', cta: 'Check Readiness Score →',
+        specs: [['Cryo Temp', '3–7 °C air'], ['IR Band', '660 / 850 nm'], ['Ratio', '2m cold : 5m heat'], ['HRV Gain', '+18% rebound']]
+      },
+      dexa: {
+        code: 'SYS-04', tag: 'BODY COMPOSITION SCAN', tagCls: 'text-[#e81e2c]',
+        title: 'Body Comp & DEXA Scan Bay',
+        desc: 'Segmental dual-energy analysis maps visceral fat, lean muscle distribution (left vs right symmetry), and bone mineral density — giving objective proof your weight loss cut targets pure fat.',
+        bLbl: 'LEAN MASS TRACK · 68%', rLbl: 'FAT REDUCTION · 32%', bPct: 68, rPct: 32,
+        route: 'weight-loss', cta: 'Plan Your Cut →',
+        specs: [['Resolution', '±0.5% body fat'], ['Scan Time', '4.5 min'], ['Regions', '14 segments'], ['Frequency', 'Every 6 wks']]
+      },
+      agility: {
+        code: 'SYS-05', tag: 'REACTIVE COORDINATION', tagCls: 'text-[#0d7cff]',
+        title: 'Neural Agility & Reaction Grid',
+        desc: 'Floor-embedded optical triggers and randomized dual-color stimulus pods train decision speed, deceleration force, and multi-directional agility under metabolic fatigue.',
+        bLbl: 'VISUAL REACTION · 52%', rLbl: 'EXPLOSIVE CUT · 48%', bPct: 52, rPct: 48,
+        route: 'protocols', cta: 'Browse HIIT & Speed →',
+        specs: [['IR Grid', '2,000 Hz'], ['Stimulus', 'Blue / Crimson'], ['Latency', '1.2 ms avg'], ['Coverage', '8 × 8 m']]
+      }
+    };
+
+    function loadSys(key) {
+      const s = SYS[key];
+      document.querySelectorAll('.sys-tab').forEach(t => {
+        const active = t.dataset.sys === key;
+        t.classList.toggle('bg-[#111620]', active);
+        t.classList.toggle('text-white', active);
+        t.classList.toggle('text-[#9aa5b8]', !active);
+        t.style.borderBottomColor = active ? ((key === 'strength' || key === 'dexa') ? '#e81e2c' : '#0d7cff') : 'transparent';
+      });
+      document.getElementById('sysTag').textContent = s.tag;
+      document.getElementById('sysTag').className = `font-semibold tracking-wider ${s.tagCls}`;
+      document.getElementById('sysCode').textContent = s.code;
+      document.getElementById('sysTitle').textContent = s.title;
+      document.getElementById('sysDesc').textContent = s.desc;
+      document.getElementById('sysBlueLbl').textContent = s.bLbl;
+      document.getElementById('sysRedLbl').textContent = s.rLbl;
+      document.getElementById('sysBlueBar').style.width = s.bPct + '%';
+      document.getElementById('sysRedBar').style.width = s.rPct + '%';
+      const action = document.getElementById('sysAction');
+      action.dataset.route = s.route;
+      action.href = `#/${s.route}`;
+      action.textContent = s.cta;
+      document.getElementById('sysSpecs').innerHTML = s.specs.map(([k, v]) => `
+        <div class="bg-[#0b0e14] p-4">
+          <span class="block text-[10px] uppercase tracking-wider text-[#657187] mb-1">${k}</span>
+          <span class="font-mono-num text-sm font-semibold">${v}</span>
+        </div>`).join('');
+    }
+    document.querySelectorAll('.sys-tab').forEach(t => t.addEventListener('click', () => loadSys(t.dataset.sys)));
+    loadSys('strength');
+
+    // ---------- BIOMETRICS OSCILLOSCOPE + READINESS ----------
+    const MODES = {
+      recovery: { label: 'STATE: PARASYMPATHETIC RECOVERY // LOW LOAD', col: '#0d7cff', bpm: 64, hrv: 92, w: 85, vo2: 24, fat: 84, carb: 16, burn: 180, freq: 1.4, bA: 0.72, rA: 0.22, spd: 0.028 },
+      fatburn: { label: 'STATE: ZONE 2 LIPID OXIDATION // FAT LOSS SWEET SPOT', col: '#0d7cff', bpm: 128, hrv: 71, w: 235, vo2: 56, fat: 68, carb: 32, burn: 490, freq: 1.9, bA: 0.64, rA: 0.44, spd: 0.038 },
+      tempo: { label: 'STATE: AEROBIC TEMPO // BALANCED LOAD', col: '#0d7cff', bpm: 146, hrv: 58, w: 382, vo2: 74, fat: 46, carb: 54, burn: 610, freq: 2.3, bA: 0.56, rA: 0.62, spd: 0.048 },
+      threshold: { label: 'STATE: LACTATE THRESHOLD // SUSTAINED DRIVE', col: '#ff4552', bpm: 168, hrv: 36, w: 590, vo2: 88, fat: 24, carb: 76, burn: 790, freq: 2.8, bA: 0.46, rA: 0.78, spd: 0.060 },
+      peak: { label: 'STATE: ANAEROBIC PEAK // REDLINE OUTPUT', col: '#e81e2c', bpm: 184, hrv: 21, w: 845, vo2: 96, fat: 11, carb: 89, burn: 960, freq: 3.3, bA: 0.36, rA: 0.92, spd: 0.072 }
+    };
+    let mode = 'tempo', ph = 0, scopePaused = false, scopeSpeedMult = 1;
+    const cv = document.getElementById('scopeCanvas');
+    const cx = cv.getContext('2d');
+    function fitScopeCanvas() {
+      const r = cv.getBoundingClientRect();
+      if (!r.width) return;
+      const d = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = r.width * d; cv.height = 224 * d;
+      cx.setTransform(d, 0, 0, d, 0, 0);
+    }
+    document.getElementById('scopePauseBtn').addEventListener('click', e => {
+      scopePaused = !scopePaused;
+      e.target.textContent = scopePaused ? 'RESUME' : 'PAUSE';
+    });
+    document.querySelectorAll('.scope-spd').forEach(b => b.addEventListener('click', () => {
+      scopeSpeedMult = +b.dataset.spd;
+      document.querySelectorAll('.scope-spd').forEach(x => {
+        const on = +x.dataset.spd === scopeSpeedMult;
+        x.classList.toggle('bg-[#141a26]', on);
+        x.classList.toggle('text-white', on);
+        x.classList.toggle('text-[#9aa5b8]', !on);
+      });
+    }));
+    document.querySelectorAll('.scope-btn').forEach(btn => btn.addEventListener('click', () => {
+      mode = btn.dataset.mode;
+      const m = MODES[mode];
+      document.querySelectorAll('.scope-btn').forEach(b => {
+        const on = b.dataset.mode === mode;
+        b.classList.toggle('text-white', on);
+        b.classList.toggle('text-[#9aa5b8]', !on);
+        b.style.background = on ? ((mode === 'peak' || mode === 'threshold') ? '#e81e2c' : mode === 'recovery' || mode === 'fatburn' ? '#0d7cff' : '#141a26') : 'transparent';
+      });
+      document.getElementById('scopeState').textContent = m.label;
+      document.getElementById('scopeState').style.color = m.col;
+      document.getElementById('scopeBurn').textContent = `~${m.burn} kcal/hr burn`;
+      document.getElementById('mBpm').textContent = m.bpm + ' BPM';
+      document.getElementById('mHrv').textContent = m.hrv + ' ms';
+      document.getElementById('mWatts').textContent = m.w + ' W';
+      document.getElementById('mVo2').textContent = m.vo2 + '%';
+      document.getElementById('mFat').textContent = m.fat + '%';
+      document.getElementById('mCarb').textContent = m.carb + '%';
+    }));
+    (function drawScope() {
+      if (currentRoute === 'biometrics') {
+        const w = cv.getBoundingClientRect().width || 640, h = 224, m = MODES[mode];
+        cx.clearRect(0, 0, w, h);
+        cx.strokeStyle = 'rgba(255,255,255,0.06)'; cx.lineWidth = 1;
+        [0.25, 0.5, 0.75].forEach(p => { cx.beginPath(); cx.moveTo(0, h * p); cx.lineTo(w, h * p); cx.stroke(); });
+        cx.beginPath(); cx.strokeStyle = '#0d7cff'; cx.lineWidth = 2.2;
+        for (let x = 0; x <= w; x += 2) {
+          const t = (x / w) * Math.PI * 2 * m.freq - ph;
+          const y = h * 0.54 + Math.sin(t * 1.1) * 14 * m.bA + Math.pow(Math.max(0, Math.sin(t)), 14) * -42 * m.bA;
+          x === 0 ? cx.moveTo(x, y) : cx.lineTo(x, y);
+        }
+        cx.stroke();
+        cx.beginPath(); cx.strokeStyle = '#e81e2c'; cx.lineWidth = 2.2;
+        for (let x = 0; x <= w; x += 2) {
+          const t = (x / w) * Math.PI * 2 * (m.freq * 1.2) - ph * 1.25;
+          const y = h * 0.46 - (Math.sin(t) * 34 * m.rA + Math.cos(t * 2.1) * 12 * m.rA);
+          x === 0 ? cx.moveTo(x, y) : cx.lineTo(x, y);
+        }
+        cx.stroke();
+        if (!scopePaused) ph += m.spd * scopeSpeedMult;
+      }
+      requestAnimationFrame(drawScope);
+    })();
+
+    function calcReadiness() {
+      const sl = +document.getElementById('rdSleep').value;
+      const rhr = +document.getElementById('rdRhr').value;
+      const sore = +document.getElementById('rdSore').value;
+      document.getElementById('rdSleepVal').textContent = sl.toFixed(1) + ' hrs';
+      document.getElementById('rdRhrVal').textContent = (rhr >= 0 ? '+' : '') + rhr + ' bpm';
+      document.getElementById('rdSoreVal').textContent = sore + ' / 10';
+      let score = 70 + (sl - 6.5) * 9 - Math.max(0, rhr) * 2.8 + Math.min(0, rhr) * -0.8 - (sore - 2) * 3.5;
+      score = Math.max(15, Math.min(99, Math.round(score)));
+      const scoreEl = document.getElementById('rdScore');
+      const badge = document.getElementById('rdBadge');
+      const adv = document.getElementById('rdAdvice');
+      scoreEl.textContent = score;
+      if (score >= 78) {
+        scoreEl.style.color = '#0d7cff';
+        badge.className = 'inline-block px-3 py-1 rounded text-xs font-mono-num font-semibold bg-[#0d7cff]/15 text-[#0d7cff]';
+        badge.textContent = 'GREEN // HIGH OUTPUT';
+        adv.textContent = 'Prime nervous system readiness. Clear for heavy VBT strength, Tabata Shred, or anaerobic threshold blocks.';
+      } else if (score >= 55) {
+        scoreEl.style.color = '#f59e0b';
+        badge.className = 'inline-block px-3 py-1 rounded text-xs font-mono-num font-semibold bg-[#f59e0b]/15 text-[#f59e0b]';
+        badge.textContent = 'AMBER // ZONE 2 FAT BURN';
+        adv.textContent = 'Moderate fatigue detected. Ideal day for Zone 2 lipid oxidation cardio, technique work, and 10k NEAT steps.';
+      } else {
+        scoreEl.style.color = '#e81e2c';
+        badge.className = 'inline-block px-3 py-1 rounded text-xs font-mono-num font-semibold bg-[#e81e2c]/15 text-[#ff4552]';
+        badge.textContent = 'RED // RECOVERY PRIORITY';
+        adv.textContent = 'Elevated sympathetic stress. Prioritize Thermal Contrast Flush, Box Breath Vagal Reset, and 8+ hrs sleep tonight.';
+      }
+    }
+    ['rdSleep', 'rdRhr', 'rdSore'].forEach(id => document.getElementById(id).addEventListener('input', calcReadiness));
+    calcReadiness();
+
+    // ---------- CALCULATORS PAGE ----------
+    document.querySelectorAll('.calc-tab').forEach(tab => tab.addEventListener('click', () => {
+      const k = tab.dataset.calc;
+      document.querySelectorAll('.calc-tab').forEach(t => {
+        const on = t.dataset.calc === k;
+        t.classList.toggle('bg-[#0d7cff]', on);
+        t.classList.toggle('text-white', on);
+        t.classList.toggle('bg-[#0b0e14]', !on);
+        t.classList.toggle('text-[#9aa5b8]', !on);
+        t.classList.toggle('border', !on);
+        t.classList.toggle('border-white/10', !on);
+      });
+      document.querySelectorAll('.calc-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`calc-${k}`).classList.remove('hidden');
+    }));
+
+    // 1. HR Zones
+    const Z = [
+      { id:'Z1', n:'Active Recovery', lo:0.5, hi:0.6, c:'#0d7cff', tag:'Flush' },
+      { id:'Z2', n:'Aerobic Fat-Burn Base', lo:0.6, hi:0.7, c:'#1f8cff', tag:'Fat Loss ★' },
+      { id:'Z3', n:'Tempo Cruise', lo:0.7, hi:0.8, c:'#5d8bff', tag:'Stamina' },
+      { id:'Z4', n:'Lactate Threshold', lo:0.8, hi:0.9, c:'#ff4552', tag:'VO2 Drive' },
+      { id:'Z5', n:'VO2 Peak Power', lo:0.9, hi:1.0, c:'#e81e2c', tag:'Max Redline' }
+    ];
+    function calcZones() {
+      const age = +document.getElementById('ageRange').value;
+      const rhr = +document.getElementById('rhrRange').value;
+      const max = Math.round(208 - 0.7 * age);
+      const hrr = Math.max(60, max - rhr);
+      document.getElementById('ageVal').textContent = age + ' yrs';
+      document.getElementById('rhrVal').textContent = rhr + ' bpm';
+      document.getElementById('maxHrOut').textContent = max + ' BPM';
+      document.getElementById('hrrOut').textContent = hrr + ' BPM';
+      document.getElementById('zonesList').innerHTML = Z.map(z => {
+        const a = Math.round(rhr + hrr * z.lo), b = Math.round(rhr + hrr * z.hi);
+        return `
+          <div class="bg-[#0b0e14] border ${z.id === 'Z2' ? 'border-[#0d7cff]/50' : 'border-white/10'} rounded-lg p-4 grid grid-cols-12 gap-3 items-center">
+            <span class="col-span-2 font-mono-num text-sm font-bold" style="color:${z.c}">${z.id}</span>
+            <div class="col-span-6">
+              <div class="flex items-center gap-2 text-xs font-semibold mb-1.5">${z.n} <span class="text-[9px] font-mono-num text-[#657187]">${z.tag}</span></div>
+              <div class="h-1.5 bg-[#050608] rounded-sm overflow-hidden"><div class="h-full" style="width:${z.hi * 100}%;background:${z.c}"></div></div>
+            </div>
+            <span class="col-span-4 text-right font-mono-num text-sm font-bold">${a}–${b} <span class="text-[10px] text-[#657187]">BPM</span></span>
+          </div>`;
+      }).join('');
+    }
+    document.getElementById('ageRange').oninput = calcZones;
+    document.getElementById('rhrRange').oninput = calcZones;
+    calcZones();
+
+    // 2. 1RM Estimator
+    function calcRm() {
+      const w = +document.getElementById('rmWeight').value;
+      const r = +document.getElementById('rmReps').value;
+      document.getElementById('rmWeightVal').textContent = w + ' kg';
+      document.getElementById('rmRepsVal').textContent = r + (r === 1 ? ' rep' : ' reps');
+      const epley = r === 1 ? w : w * (1 + r / 30);
+      const brz = r === 1 ? w : w * (36 / (37 - r));
+      document.getElementById('rmOutEpley').textContent = epley.toFixed(1) + ' kg';
+      document.getElementById('rmOutBrz').textContent = brz.toFixed(1) + ' kg';
+      const rows = [
+        [95, '2–3 reps', 'Max Strength', '#e81e2c'],
+        [85, '5–6 reps', 'Strength / Power', '#ff4552'],
+        [75, '8–10 reps', 'Hypertrophy', '#0d7cff'],
+        [70, '10–12 reps', 'Volume Build', '#1f8cff'],
+        [60, '15+ reps', 'Metabolic / Cut', '#5d8bff'],
+        [50, 'Explosive', 'Speed / VBT', '#8b9cb5']
+      ];
+      document.getElementById('rmTable').innerHTML = rows.map(([pct, reps, goal, col]) => `
+        <div class="bg-[#0b0e14] border border-white/10 rounded-lg p-4 flex items-center justify-between">
+          <div>
+            <span class="font-mono-num text-xs font-bold" style="color:${col}">${pct}% 1RM</span>
+            <span class="block text-xs font-semibold text-white mt-0.5">${goal}</span>
+            <span class="block text-[10px] text-[#657187]">${reps}</span>
+          </div>
+          <span class="font-mono-num text-xl font-bold">${(epley * pct / 100).toFixed(1)} <span class="text-[11px] text-[#657187]">kg</span></span>
+        </div>`).join('');
+    }
+    ['rmWeight', 'rmReps'].forEach(id => document.getElementById(id).addEventListener('input', calcRm));
+    calcRm();
+
+    // 3. BMI & WHtR
+    function calcBmi() {
+      const h = +document.getElementById('bmiH').value;
+      const w = +document.getElementById('bmiW').value;
+      const waist = +document.getElementById('bmiWaist').value;
+      document.getElementById('bmiHVal').textContent = h + ' cm';
+      document.getElementById('bmiWVal').textContent = w + ' kg';
+      document.getElementById('bmiWaistVal').textContent = waist + ' cm';
+      const hm = h / 100;
+      const bmi = w / (hm * hm);
+      document.getElementById('bmiScore').textContent = bmi.toFixed(1);
+      const catEl = document.getElementById('bmiCat');
+      if (bmi < 18.5) { catEl.textContent = 'Underweight'; catEl.style.color = '#0d7cff'; }
+      else if (bmi < 25) { catEl.textContent = 'Optimal Range'; catEl.style.color = '#22c55e'; }
+      else if (bmi < 30) { catEl.textContent = 'Overweight'; catEl.style.color = '#f59e0b'; }
+      else { catEl.textContent = 'High Risk'; catEl.style.color = '#e81e2c'; }
+      document.getElementById('bmiRange').textContent = `${(18.5 * hm * hm).toFixed(1)}–${(24.9 * hm * hm).toFixed(1)} kg`;
+      const whtr = waist / h;
+      document.getElementById('bmiWhtr').textContent = whtr.toFixed(2);
+      const wc = document.getElementById('bmiWhtrCat');
+      if (whtr < 0.5) { wc.textContent = 'Healthy (< 0.50)'; wc.style.color = '#0d7cff'; }
+      else if (whtr < 0.6) { wc.textContent = 'Moderate Cut Goal'; wc.style.color = '#f59e0b'; }
+      else { wc.textContent = 'Elevated Visceral'; wc.style.color = '#e81e2c'; }
+      const pinPct = Math.max(0, Math.min(100, ((bmi - 15) / 25) * 100));
+      document.getElementById('bmiPin').style.left = `calc(${pinPct}% - 3px)`;
+    }
+    ['bmiH', 'bmiW', 'bmiWaist'].forEach(id => document.getElementById(id).addEventListener('input', calcBmi));
+    calcBmi();
+
+    // 4. Calorie Burn
+    function calcBurn() {
+      const met = +document.getElementById('burnAct').value;
+      const min = +document.getElementById('burnMin').value;
+      const w = +document.getElementById('burnW').value;
+      document.getElementById('burnMinVal').textContent = min + ' min';
+      document.getElementById('burnWVal').textContent = w + ' kg';
+      const kcal = Math.round(met * w * (min / 60));
+      document.getElementById('burnKcal').textContent = kcal.toLocaleString();
+      document.getElementById('burnRate').textContent = (kcal / min).toFixed(1);
+      const wk = kcal * 4;
+      document.getElementById('burnWk').textContent = wk.toLocaleString();
+      document.getElementById('burnFatEq').textContent = `≈ ${(wk / 7700).toFixed(2)} kg fat eq.`;
+    }
+    ['burnAct', 'burnMin', 'burnW'].forEach(id => document.getElementById(id).addEventListener('input', calcBurn));
+    calcBurn();
+
+    // ---------- NUTRITION & PROTEIN MATRIX ----------
+    let nutGoal = 'cut';
+    const GOAL_CFG = {
+      cut: { label: 'FAT LOSS CUT MODE', proMult: 2.0, meals: [['07:30 · Pre-Session', 'Light carb + caffeine (banana/oats) for clean energy.'], ['09:30 · Post-Session', 'Fast protein anchor (whey/eggs/paneer) + hydration.'], ['13:30 · High-Volume Lunch', 'Lean protein + fiber-rich greens + measured rice/roti.'], ['19:30 · Lean Dinner', 'Slow protein + veggies; minimize liquid calories.']] },
+      recomp: { label: 'BODY RECOMPOSITION', proMult: 1.9, meals: [['07:30 · Morning Base', 'Balanced protein + complex carbs to fuel training.'], ['10:00 · Post-Session', 'Protein + fast carbs to drive muscle repair.'], ['13:30 · Midday Fuel', 'Whole grains, dal/chicken/tofu, mixed salad.'], ['20:00 · Evening Repair', 'High-protein meal + healthy fats before rest.']] },
+      bulk: { label: 'LEAN GAIN SURPLUS', proMult: 1.7, meals: [['07:30 · Fuel Start', 'Oats + whey/milk + nut butter + fruit.'], ['11:00 · Intra / Post', 'Carbs + 35g+ protein to maximize synthesis.'], ['14:30 · Main Load', 'Double carb portion + lean protein + olive oil/ghee.'], ['20:30 · Overnight Feed', 'Paneer/curd/eggs + slow carbs for recovery.']] }
+    };
+    function calcNutrition() {
+      const w = +document.getElementById('nutW').value;
+      const tr = +document.getElementById('nutTrain').value;
+      const cfg = GOAL_CFG[nutGoal];
+      document.getElementById('nutWVal').textContent = w + ' kg';
+      document.getElementById('nutTrainVal').textContent = tr + ' min';
+      const pro = Math.round(w * cfg.proMult);
+      const water = (w * 0.035 + (tr / 60) * 0.7).toFixed(1);
+      document.getElementById('nutPro').textContent = pro + ' g';
+      document.getElementById('nutProMeal').textContent = `~${Math.round(pro / 4)} g × 4 meals`;
+      document.getElementById('nutWater').textContent = water + ' L';
+      document.getElementById('nutElec').textContent = tr >= 60 ? '+1g sodium sweaty' : 'Standard mineral intake';
+      document.getElementById('nutGoalLbl').textContent = cfg.label;
+      document.getElementById('mealBlueprint').innerHTML = cfg.meals.map(([t, desc], i) => `
+        <div class="bg-[#0b0e14] border border-white/10 rounded-lg p-4 space-y-1.5">
+          <span class="font-mono-num text-[10px] ${i % 2 === 0 ? 'text-[#0d7cff]' : 'text-[#e81e2c]'} font-semibold">${t}</span>
+          <p class="text-xs text-[#d0d8e8] leading-relaxed">${desc}</p>
+        </div>`).join('');
+    }
+    document.querySelectorAll('.nut-goal').forEach(b => b.addEventListener('click', () => {
+      nutGoal = b.dataset.goal;
+      document.querySelectorAll('.nut-goal').forEach(x => {
+        const on = x.dataset.goal === nutGoal;
+        x.classList.toggle('bg-[#e81e2c]', on && nutGoal === 'cut');
+        x.classList.toggle('bg-[#0d7cff]', on && nutGoal !== 'cut');
+        x.classList.toggle('text-white', on);
+        x.classList.toggle('bg-[#050608]', !on);
+        x.classList.toggle('text-[#9aa5b8]', !on);
+        x.classList.toggle('border', !on);
+        x.classList.toggle('border-white/10', !on);
+      });
+      calcNutrition();
+    }));
+    ['nutW', 'nutTrain'].forEach(id => document.getElementById(id).addEventListener('input', calcNutrition));
+    calcNutrition();
+
+    const FOODS = [
+      { n: 'Chicken Breast (Cooked)', p: 31, kcal: 165, cat: 'non-veg', quick: false },
+      { n: 'Whey Protein Isolate', p: 80, kcal: 370, cat: 'veg', quick: true },
+      { n: 'Whole Eggs (2 avg)', p: 13, kcal: 143, cat: 'non-veg', quick: true },
+      { n: 'Low-Fat Paneer', p: 21, kcal: 195, cat: 'veg', quick: true },
+      { n: 'Greek Yogurt / Hung Curd', p: 10, kcal: 73, cat: 'veg', quick: true },
+      { n: 'Soya Chunks (Dry)', p: 52, kcal: 345, cat: 'veg', quick: false },
+      { n: 'Firm Tofu', p: 14, kcal: 120, cat: 'veg', quick: true },
+      { n: 'Grilled Fish / Salmon', p: 24, kcal: 185, cat: 'non-veg', quick: false }
+    ];
+    function renderFoods(f = 'all') {
+      const list = f === 'all' ? FOODS : f === 'quick' ? FOODS.filter(x => x.quick) : FOODS.filter(x => x.cat === f);
+      document.getElementById('foodGrid').innerHTML = list.map(item => `
+        <div class="bg-[#050608] border border-white/10 rounded-lg p-4 space-y-2.5">
+          <div class="flex items-center justify-between text-[10px] font-mono-num">
+            <span class="${item.cat === 'veg' ? 'text-[#0d7cff]' : 'text-[#ff4552]'} uppercase font-semibold">${item.cat}</span>
+            <span class="text-[#657187]">${item.kcal} kcal</span>
+          </div>
+          <h3 class="text-sm font-bold leading-snug">${item.n}</h3>
+          <div class="space-y-1">
+            <div class="flex justify-between font-mono-num text-[11px]">
+              <span class="text-[#9aa5b8]">Protein</span>
+              <span class="font-bold text-white">${item.p} g</span>
+            </div>
+            <div class="h-1.5 bg-[#141a26] rounded-sm overflow-hidden">
+              <div class="h-full bg-[#0d7cff]" style="width:${Math.min(100, (item.p / 80) * 100)}%"></div>
+            </div>
+          </div>
+        </div>`).join('');
+    }
+    document.querySelectorAll('.food-flt').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.food-flt').forEach(x => {
+        x.classList.remove('bg-[#0d7cff]', 'text-white');
+        x.classList.add('bg-[#050608]', 'text-[#9aa5b8]', 'border', 'border-white/10');
+      });
+      b.classList.add('bg-[#0d7cff]', 'text-white');
+      b.classList.remove('bg-[#050608]', 'text-[#9aa5b8]', 'border', 'border-white/10');
+      renderFoods(b.dataset.food);
+    }));
+    renderFoods();
+
+    // ---------- LAB ACCESS + SAVED PASSES + FAQ ----------
+    let savedPasses = JSON.parse(localStorage.getItem('rf_passes') || '[]');
+    let lastCode = '';
+    function renderPasses() {
+      const wrap = document.getElementById('savedPassesWrap');
+      if (!savedPasses.length) { wrap.classList.add('hidden'); return; }
+      wrap.classList.remove('hidden');
+      document.getElementById('savedPassesList').innerHTML = savedPasses.map((p, i) => `
+        <div class="bg-[#0b0e14] border border-white/10 rounded-lg p-3.5 flex items-center justify-between gap-3 text-xs">
+          <div class="min-w-0">
+            <span class="font-mono-num text-[#0d7cff] font-bold">${p.code}</span>
+            <span class="text-white font-semibold ml-2">${p.name}</span>
+            <span class="block text-[11px] text-[#9aa5b8] truncate">${p.focus} · ${p.slot}</span>
+          </div>
+          <button type="button" data-idx="${i}" class="del-pass text-[#657187] hover:text-[#ff4552] px-2 py-1 cursor-pointer">✕</button>
+        </div>`).join('');
+      document.querySelectorAll('.del-pass').forEach(b => b.addEventListener('click', () => {
+        savedPasses.splice(+b.dataset.idx, 1);
+        localStorage.setItem('rf_passes', JSON.stringify(savedPasses));
+        renderPasses();
+      }));
+    }
+    document.getElementById('clearPassesBtn').onclick = () => {
+      savedPasses = [];
+      localStorage.removeItem('rf_passes');
+      renderPasses();
+    };
+    renderPasses();
+
+    const labForm = document.getElementById('labForm');
+    labForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('uName').value.trim();
+      const email = document.getElementById('uEmail').value.trim();
+      const focus = document.getElementById('uFocus').value;
+      const slot = document.getElementById('uSlot').value;
+      const bay = document.getElementById('uBay').value;
+      const err = document.getElementById('formErr');
+      if (name.length < 2) { err.textContent = 'Enter your full name.'; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Enter a valid email address.'; return; }
+      err.textContent = '';
+      lastCode = 'RF-' + Math.floor(100000 + Math.random() * 900000);
+      savedPasses.unshift({ code: lastCode, name, focus, slot, bay });
+      savedPasses = savedPasses.slice(0, 6);
+      localStorage.setItem('rf_passes', JSON.stringify(savedPasses));
+      renderPasses();
+      document.getElementById('okCode').textContent = lastCode;
+      document.getElementById('okText').innerHTML = `Confirmed for <strong>${name}</strong> — <strong>${focus}</strong> inside <strong>${bay}</strong> (${slot}). Zero charge.`;
+      document.getElementById('submitBtn').classList.add('hidden');
+      document.getElementById('formOk').classList.remove('hidden');
+    });
+    document.getElementById('copyPassBtn').onclick = e => {
+      navigator.clipboard?.writeText(lastCode).catch(() => {});
+      e.target.textContent = 'Copied!';
+      setTimeout(() => e.target.textContent = 'Copy Pass Code', 1500);
+    };
+    document.getElementById('resetPassBtn').onclick = () => {
+      labForm.reset();
+      document.getElementById('submitBtn').classList.remove('hidden');
+      document.getElementById('formOk').classList.add('hidden');
+    };
+
+    const FAQS = [
+      ['How does the Weight Loss Lab calculate my cut?', 'We use the Mifflin-St Jeor equation for BMR multiplied by your activity factor for TDEE, then subtract a deficit tied to your chosen weekly kg pace (7,700 kcal ≈ 1 kg fat) with built-in calorie safety floors.'],
+      ['Is Raja\'fitness really free with no payments?', 'Yes. Every calculator, protocol timer, telemetry simulator, food matrix, and lab pass booking form works with zero payment walls or billing fields.'],
+      ['Why is everything on separate pages?', 'Each lab module runs inside its own dedicated route (Home, Weight Loss, Systems, Biometrics, Protocols, Calculators, Nutrition, Access) so every tool gets full screen clarity and clean browser history navigation.'],
+      ['Do my saved passes and daily checklist stay saved?', 'Yes — both your Weight Loss daily checklist and generated Lab Passes persist locally in your browser using localStorage.']
+    ];
+    document.getElementById('faqList').innerHTML = FAQS.map(([q, a]) => `
+      <details class="bg-[#0b0e14] border border-white/10 rounded-lg p-4 group">
+        <summary class="text-sm font-semibold cursor-pointer list-none flex items-center justify-between gap-2">
+          ${q}
+          <span class="text-[#0d7cff] font-mono-num group-open:rotate-45 transition-transform">+</span>
+        </summary>
+        <p class="text-xs text-[#9aa5b8] mt-3 leading-relaxed">${a}</p>
+      </details>`).join('');
+
+    // Initial route load
+    routeFromHash();
+  </script>
+</body>
+</html>
